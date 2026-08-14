@@ -1,0 +1,111 @@
+<Window x:Class="MangaDownloader.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TruyenQQKO Downloader"
+        Width="1100" Height="760"
+        MinWidth="900" MinHeight="650"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="170"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="TRUYENQQKO DOWNLOADER"
+                   FontSize="26" FontWeight="Bold" Margin="0,0,0,14"/>
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="URL truyện:" VerticalAlignment="Center" Margin="0,0,10,8"/>
+            <TextBox Grid.Column="1" Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}"
+                     Height="30" Margin="0,0,10,8"/>
+            <Button Grid.Column="2" Content="PHÂN TÍCH" Width="120" Height="30"
+                    Command="{Binding AnalyzeCommand}"/>
+
+            <TextBlock Grid.Row="1" Text="Tên truyện:" VerticalAlignment="Center" Margin="0,0,10,8"/>
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Title}" IsReadOnly="True"
+                     Height="30" Margin="0,0,10,8"/>
+
+            <TextBlock Grid.Row="2" Text="Thư mục:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}"
+                     Height="30" Margin="0,0,10,0"/>
+            <Button Grid.Row="2" Grid.Column="2" Content="MẶC ĐỊNH" Width="120" Height="30"
+                    Click="DefaultFolder_Click"/>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,16,0,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Từ chapter:" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding FromChapter}" Width="70" Height="28" Margin="8,0,18,0"/>
+                <TextBlock Text="Đến chapter:" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding ToChapter}" Width="80" Height="28" Margin="8,0,18,0"/>
+                <CheckBox Content="Tạo CBZ cho từng chapter"
+                          IsChecked="{Binding CreateCbz}" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <DataGrid Grid.Row="1" ItemsSource="{Binding Chapters}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      HeadersVisibility="Column">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Chapter" Binding="{Binding Number}" Width="90"/>
+                    <DataGridTextColumn Header="Tên" Binding="{Binding Title}" Width="*"/>
+                    <DataGridTextColumn Header="Trạng thái" Binding="{Binding Status}" Width="180"/>
+                    <DataGridTextColumn Header="Ảnh" Binding="{Binding Downloaded}" Width="80"/>
+                    <DataGridTextColumn Header="Tổng" Binding="{Binding Total}" Width="70"/>
+                    <DataGridTemplateColumn Header="Tiến độ" Width="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ProgressBar Minimum="0" Maximum="100"
+                                             Value="{Binding Progress, Mode=OneWay}" Height="18"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="0,4,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <ProgressBar Minimum="0" Maximum="100"
+                             Value="{Binding OverallProgress, Mode=OneWay}" Height="22"/>
+                <TextBlock Text="{Binding OverallText}" Margin="0,5,0,0"/>
+            </StackPanel>
+            <Button Grid.Column="1" Content="TẢI TOÀN BỘ" Width="140" Height="42"
+                    Margin="15,0,8,0" Command="{Binding DownloadCommand}"/>
+            <Button Grid.Column="2" Content="HỦY" Width="90" Height="42"
+                    Command="{Binding CancelCommand}"/>
+        </Grid>
+
+        <GroupBox Grid.Row="4" Header="Log">
+            <TextBox x:Name="LogBox" IsReadOnly="True"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Auto"
+                     TextWrapping="NoWrap"/>
+        </GroupBox>
+    </Grid>
+</Window>

@@ -1,0 +1,38 @@
+# Visual Studio
+.vs/
+.vscode/
+
+# Build output
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache
+*.dtbcache
+*.futcache
+
+# NuGet
+packages/
+
+# Test results
+TestResults/
+
+# Logs
+*.log
+
+# Environment / secrets
+.env
+.env.*
+appsettings.Development.json
+
+# Publish output
+publish/
+
+# OS
+Thumbs.db
+.DS_Store

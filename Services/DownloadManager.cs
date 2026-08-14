@@ -1,0 +1,136 @@
+using System.IO;
+using System.IO.Compression;
+using MangaDownloader.Models;
+
+namespace MangaDownloader.Services;
+
+public sealed class DownloadManager
+{
+    private readonly TruyenQQService _service;
+
+    public DownloadManager(TruyenQQService service)
+    {
+        _service = service;
+    }
+
+    public async Task DownloadAsync(
+        Manga manga,
+        string rootFolder,
+        int fromChapter,
+        int toChapter,
+        bool createCbz,
+        Action<Chapter, int, int>? progress,
+        Action<string>? log,
+        CancellationToken ct)
+    {
+        var selected = manga.Chapters
+            .Where(x => x.Number >= fromChapter && x.Number <= toChapter)
+            .OrderBy(x => x.Number)
+            .ToList();
+
+        if (selected.Count == 0)
+            throw new InvalidOperationException("Không tìm thấy chapter trong khoảng đã chọn.");
+
+        var mangaFolder = Path.Combine(rootFolder, Sanitize(manga.Title));
+        Directory.CreateDirectory(mangaFolder);
+
+        foreach (var chapter in selected)
+        {
+            ct.ThrowIfCancellationRequested();
+
+            try
+            {
+                chapter.Status = "Đang lấy danh sách ảnh...";
+                var images = await _service.GetImageUrlsAsync(chapter, ct);
+
+                chapter.Total = images.Count;
+                chapter.Downloaded = 0;
+
+                if (images.Count == 0)
+                {
+                    chapter.Status = "Không tìm thấy ảnh";
+                    log?.Invoke($"[WARN] {chapter.Title}: không tìm thấy ảnh.");
+                    continue;
+                }
+
+                var folderName = $"Chapter {chapter.Number:000}";
+                var chapterFolder = Path.Combine(mangaFolder, folderName);
+                Directory.CreateDirectory(chapterFolder);
+
+                for (var i = 0; i < images.Count; i++)
+                {
+                    ct.ThrowIfCancellationRequested();
+
+                    var extension = GuessExtension(images[i]);
+                    var output = Path.Combine(chapterFolder, $"{i + 1:000}{extension}");
+
+                    var success = false;
+                    Exception? last = null;
+
+                    for (var retry = 1; retry <= 3 && !success; retry++)
+                    {
+                        try
+                        {
+                            await _service.DownloadImageAsync(images[i], output, chapter.Url, ct);
+                            success = true;
+                        }
+                        catch (Exception ex) when (retry < 3)
+                        {
+                            last = ex;
+                            log?.Invoke($"[RETRY] {chapter.Title} ảnh {i + 1}: lần {retry + 1}/3");
+                            await Task.Delay(TimeSpan.FromSeconds(retry), ct);
+                        }
+                    }
+
+                    if (!success)
+                        throw new IOException($"Không tải được ảnh {i + 1}.", last);
+
+                    chapter.Downloaded++;
+                    progress?.Invoke(chapter, chapter.Downloaded, chapter.Total);
+                }
+
+                if (createCbz)
+                {
+                    chapter.Status = "Đang tạo CBZ...";
+                    var cbz = Path.Combine(mangaFolder, $"{folderName}.cbz");
+                    if (File.Exists(cbz)) File.Delete(cbz);
+                    ZipFile.CreateFromDirectory(chapterFolder, cbz, CompressionLevel.NoCompression, false);
+                }
+
+                chapter.Status = "Đã tải";
+                log?.Invoke($"[OK] {chapter.Title}: {images.Count} ảnh.");
+            }
+            catch (OperationCanceledException)
+            {
+                chapter.Status = "Đã hủy";
+                throw;
+            }
+            catch (Exception ex)
+            {
+                chapter.Status = "Lỗi";
+                log?.Invoke($"[ERROR] {chapter.Title}: {ex.Message}");
+            }
+        }
+    }
+
+    private static string GuessExtension(string url)
+    {
+        try
+        {
+            var ext = Path.GetExtension(new Uri(url).AbsolutePath).ToLowerInvariant();
+            return ext is ".jpg" or ".jpeg" or ".png" or ".webp" or ".gif" ? ext : ".jpg";
+        }
+        catch
+        {
+            return ".jpg";
+        }
+    }
+
+    private static string Sanitize(string name)
+    {
+        foreach (var c in Path.GetInvalidFileNameChars())
+            name = name.Replace(c, '_');
+
+        return string.IsNullOrWhiteSpace(name) ? "Manga" : name.Trim();
+    }
+}
