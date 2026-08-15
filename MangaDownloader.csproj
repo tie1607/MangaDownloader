@@ -12,6 +12,7 @@
     <RootNamespace>MangaDownloader</RootNamespace>
     <StartupObject>MangaDownloader.Program</StartupObject>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+	<ApplicationIcon>MangaDownloader.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
