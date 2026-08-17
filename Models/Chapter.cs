@@ -12,7 +12,7 @@ public sealed class Chapter : INotifyPropertyChanged
     public string Title { get; init; } = "";
     public string Url { get; init; } = "";
 
-    public int Number { get; init; }
+    public decimal Number { get; init; }
 
     public string Status
     {

@@ -228,11 +228,23 @@ public sealed class TruyenQQService
         return null;
     }
 
-    private static int ExtractChapterNumber(string url)
+    private static decimal ExtractChapterNumber(string url)
     {
-        var m = Regex.Match(url, @"-chap-(\d+(?:\.\d+)?)", RegexOptions.IgnoreCase);
-        if (!m.Success) return int.MaxValue;
-        return int.TryParse(m.Groups[1].Value.Split('.')[0], out var n) ? n : int.MaxValue;
+        var m = Regex.Match(
+            url,
+            @"-chap-(\d+(?:\.\d+)?)",
+            RegexOptions.IgnoreCase);
+
+        if (!m.Success)
+            return decimal.MaxValue;
+
+        return decimal.TryParse(
+            m.Groups[1].Value,
+            System.Globalization.NumberStyles.Number,
+            System.Globalization.CultureInfo.InvariantCulture,
+            out var number)
+                ? number
+                : decimal.MaxValue;
     }
 
     private static string ExtractChapterTitle(string url)

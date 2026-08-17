@@ -20,8 +20,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private string _title = "";
     private string _folder = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Manga");
-    private int _fromChapter = 1;
-    private int _toChapter = 999999;
+    private decimal _fromChapter = 1;
+    private decimal _toChapter = 999999;
     private bool _createCbz;
     private bool _busy;
     private double _overallProgress;
@@ -40,8 +40,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string Url { get => _url; set { _url = value; OnPropertyChanged(); } }
     public string Title { get => _title; set { _title = value; OnPropertyChanged(); } }
     public string Folder { get => _folder; set { _folder = value; OnPropertyChanged(); } }
-    public int FromChapter { get => _fromChapter; set { _fromChapter = value; OnPropertyChanged(); } }
-    public int ToChapter { get => _toChapter; set { _toChapter = value; OnPropertyChanged(); } }
+    public decimal FromChapter { get => _fromChapter; set { _fromChapter = value; OnPropertyChanged(); } }
+    public decimal ToChapter { get => _toChapter; set { _toChapter = value; OnPropertyChanged(); } }
     public bool CreateCbz { get => _createCbz; set { _createCbz = value; OnPropertyChanged(); } }
     public bool Busy { get => _busy; private set { _busy = value; OnPropertyChanged(); RaiseCanExecute(); } }
     public double OverallProgress { get => _overallProgress; private set { _overallProgress = value; OnPropertyChanged(); } }
@@ -133,7 +133,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 (chapter, downloaded, total) =>
                 {
                     var current = total == 0 ? 0 : downloaded * 100.0 / total;
-                    OverallText = $"Chapter {chapter.Number} — {downloaded}/{total} ảnh";
+                    OverallText = $"Chapter {chapter.Number:0.##} — {downloaded}/{total} ảnh";
                     OverallProgress = selectedCount == 0
                         ? 0
                         : ((completed + current / 100.0) / selectedCount) * 100.0;

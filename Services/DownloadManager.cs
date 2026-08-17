@@ -16,8 +16,8 @@ public sealed class DownloadManager
     public async Task DownloadAsync(
         Manga manga,
         string rootFolder,
-        int fromChapter,
-        int toChapter,
+        decimal fromChapter,
+        decimal toChapter,
         bool createCbz,
         Action<Chapter, int, int>? progress,
         Action<string>? log,
@@ -53,7 +53,10 @@ public sealed class DownloadManager
                     continue;
                 }
 
-                var folderName = $"Chapter {chapter.Number:000}";
+                var chapterNumberText = chapter.Number
+                    .ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+
+                var folderName = $"Chapter {chapterNumberText}";
                 var chapterFolder = Path.Combine(mangaFolder, folderName);
                 Directory.CreateDirectory(chapterFolder);
 
