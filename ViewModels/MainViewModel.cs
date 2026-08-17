@@ -20,8 +20,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private string _title = "";
     private string _folder = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Manga");
-    private decimal _fromChapter = 1;
-    private decimal _toChapter = 999999;
+    private decimal? _fromChapter;
+    private decimal? _toChapter;
     private bool _createCbz;
     private bool _busy;
     private double _overallProgress;
@@ -40,8 +40,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string Url { get => _url; set { _url = value; OnPropertyChanged(); } }
     public string Title { get => _title; set { _title = value; OnPropertyChanged(); } }
     public string Folder { get => _folder; set { _folder = value; OnPropertyChanged(); } }
-    public decimal FromChapter { get => _fromChapter; set { _fromChapter = value; OnPropertyChanged(); } }
-    public decimal ToChapter { get => _toChapter; set { _toChapter = value; OnPropertyChanged(); } }
+    public decimal? FromChapter { get => _fromChapter; set { _fromChapter = value; OnPropertyChanged(); } }
+    public decimal? ToChapter { get => _toChapter; set { _toChapter = value; OnPropertyChanged(); } }
     public bool CreateCbz { get => _createCbz; set { _createCbz = value; OnPropertyChanged(); } }
     public bool Busy { get => _busy; private set { _busy = value; OnPropertyChanged(); RaiseCanExecute(); } }
     public double OverallProgress { get => _overallProgress; private set { _overallProgress = value; OnPropertyChanged(); } }
@@ -118,8 +118,37 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 Chapters = Chapters.ToList()
             };
 
+            if (Chapters == null || Chapters.Count == 0)
+            {
+                AddLog("Chưa có chapter nào để tải.");
+                return;
+            }
+
+            // Tự động xác định chapter đầu/cuối nếu người dùng để trống
+            var firstChapter = Chapters.Min(x => x.Number);
+            var lastChapter = Chapters.Max(x => x.Number);
+
+            var fromChapter = FromChapter ?? firstChapter;
+            var toChapter = ToChapter ?? lastChapter;
+
+            // Tự điền lại vào giao diện
+            if (FromChapter == null)
+                FromChapter = firstChapter;
+
+            if (ToChapter == null)
+                ToChapter = lastChapter;
+
+            // Kiểm tra khoảng chapter
+            if (fromChapter > toChapter)
+            {
+                AddLog("Chapter bắt đầu không được lớn hơn chapter kết thúc.");
+                return;
+            }
+
+            // Đếm số chapter sẽ tải
             var selectedCount = Chapters.Count(x =>
-                x.Number >= FromChapter && x.Number <= ToChapter);
+                x.Number >= fromChapter &&
+                x.Number <= toChapter);
 
             var completed = 0;
             OverallProgress = 0;
@@ -127,8 +156,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
             await _downloadManager.DownloadAsync(
                 manga,
                 Folder,
-                FromChapter,
-                ToChapter,
+                fromChapter,
+                toChapter,
                 CreateCbz,
                 (chapter, downloaded, total) =>
                 {
