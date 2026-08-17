@@ -189,12 +189,19 @@ public sealed class TruyenQQService
             if (!Regex.IsMatch(href, @"-chap-[^/?#]+", RegexOptions.IgnoreCase))
                 continue;
 
-            var number = ExtractChapterNumber(href);
             var title = WebUtility.HtmlDecode(
-                HtmlEntity.DeEntitize(a.InnerText).Trim());
+            HtmlEntity.DeEntitize(a.InnerText).Trim());
 
             if (string.IsNullOrWhiteSpace(title))
                 title = ExtractChapterTitle(href);
+
+            // Ưu tiên lấy số chapter từ tên hiển thị.
+            // Ví dụ: "Chương 154.5" -> 154.5
+            var number = ExtractChapterNumberFromTitle(title);
+
+            // Nếu không lấy được từ title thì mới lấy từ URL
+            if (number == decimal.MaxValue)
+                number = ExtractChapterNumber(href);
 
             result.Add(new Chapter
             {
@@ -226,6 +233,25 @@ public sealed class TruyenQQService
         }
 
         return null;
+    }
+
+    private static decimal ExtractChapterNumberFromTitle(string title)
+    {
+        var m = Regex.Match(
+            title,
+            @"(?:chapter|chương)\s*(\d+(?:\.\d+)?)",
+            RegexOptions.IgnoreCase);
+
+        if (!m.Success)
+            return decimal.MaxValue;
+
+        return decimal.TryParse(
+            m.Groups[1].Value,
+            System.Globalization.NumberStyles.Number,
+            System.Globalization.CultureInfo.InvariantCulture,
+            out var number)
+                ? number
+                : decimal.MaxValue;
     }
 
     private static decimal ExtractChapterNumber(string url)

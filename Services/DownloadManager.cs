@@ -57,6 +57,7 @@ public sealed class DownloadManager
                     .ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
 
                 var folderName = $"Chapter {chapterNumberText}";
+                log?.Invoke($"[DEBUG] Number={chapter.Number}, Title={chapter.Title}, Folder={folderName}");
                 var chapterFolder = Path.Combine(mangaFolder, folderName);
                 Directory.CreateDirectory(chapterFolder);
 
