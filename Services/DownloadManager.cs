@@ -96,9 +96,27 @@ public sealed class DownloadManager
                 if (createCbz)
                 {
                     chapter.Status = "Đang tạo CBZ...";
-                    var cbz = Path.Combine(mangaFolder, $"{folderName}.cbz");
-                    if (File.Exists(cbz)) File.Delete(cbz);
-                    ZipFile.CreateFromDirectory(chapterFolder, cbz, CompressionLevel.NoCompression, false);
+                    var cbzFolder = Path.Combine(mangaFolder, "cbz_files");
+                    Directory.CreateDirectory(cbzFolder);
+                    var cbz = Path.Combine(cbzFolder,$"{folderName}.cbz");
+                    if (File.Exists(cbz))
+                    {
+                        log?.Invoke(
+                            $"[INFO] Chương {chapter.Number}: CBZ đã tồn tại, bỏ qua tạo lại.");
+                    }
+                    else
+                    {
+                        Directory.CreateDirectory(cbzFolder);
+
+                        ZipFile.CreateFromDirectory(
+                            chapterFolder,
+                            cbz,
+                            CompressionLevel.NoCompression,
+                            false);
+
+                        log?.Invoke(
+                            $"[OK] Chương {chapter.Number}: Đã tạo CBZ.");
+                    }
                 }
 
                 chapter.Status = "Đã tải";
