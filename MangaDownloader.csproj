@@ -18,4 +18,17 @@
     <PackageReference Include="HtmlAgilityPack" Version="1.12.4" />
   </ItemGroup>
 
+  <!-- Bundle yt-dlp/ffmpeg vào output; khi nhúng vào exe thì không cần copy ra ngoài. -->
+  <ItemGroup Condition="'$(EmbedTools)' != 'true'">
+    <None Remove="tools\**\*" />
+    <Content Include="tools\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Nhúng tools vào chính exe (chỉ khi publish với -p:EmbedTools=true) để ra 1 file duy nhất. -->
+  <ItemGroup Condition="'$(EmbedTools)' == 'true'">
+    <EmbeddedResource Include="tools\yt-dlp.exe" LogicalName="MangaDownloader.tools.yt-dlp.exe" />
+    <EmbeddedResource Include="tools\ffmpeg.exe" LogicalName="MangaDownloader.tools.ffmpeg.exe" />
+    <EmbeddedResource Include="tools\ffprobe.exe" LogicalName="MangaDownloader.tools.ffprobe.exe" />
+  </ItemGroup>
+
 </Project>

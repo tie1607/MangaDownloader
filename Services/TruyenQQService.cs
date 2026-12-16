@@ -7,9 +7,11 @@ using MangaDownloader.Models;
 
 namespace MangaDownloader.Services;
 
-public sealed class TruyenQQService
+public sealed class TruyenQQService : IMangaSource
 {
     private readonly HttpClient _http;
+
+    public string Name => "TruyenQQKO";
 
     public TruyenQQService()
     {

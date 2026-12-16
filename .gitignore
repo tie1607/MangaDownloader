@@ -33,6 +33,12 @@ appsettings.Development.json
 # Publish output
 publish/
 
+# Bundled tools (yt-dlp.exe, ffmpeg.exe... quá lớn để commit)
+tools/
+
+# Downloaded media
+downloads/
+
 # OS
 Thumbs.db
 .DS_Store

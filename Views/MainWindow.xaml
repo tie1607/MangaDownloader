@@ -7,45 +7,18 @@
         MinWidth="1050"
         MinHeight="700"
         WindowStartupLocation="CenterScreen"
-        Background="#0F1117"
-        Foreground="#F4F4F5"
+        Foreground="{DynamicResource TextPrimary}"
         FontFamily="Segoe UI">
+
+    <Window.Background>
+
+        <DynamicResource ResourceKey="WindowBackgroundBrush"/>
+
+    </Window.Background>
 
     <Window.Resources>
 
-        <!-- =========================================================
-             COLORS
-             ========================================================= -->
-
-        <SolidColorBrush x:Key="CardBackground"
-                         Color="#1B1F27"/>
-
-        <SolidColorBrush x:Key="CardBackgroundHover"
-                         Color="#20252E"/>
-
-        <SolidColorBrush x:Key="InputBackground"
-                         Color="#11141A"/>
-
-        <SolidColorBrush x:Key="BorderBrushDark"
-                         Color="#2B313C"/>
-
-        <SolidColorBrush x:Key="PrimaryBrush"
-                         Color="#7C5CFC"/>
-
-        <SolidColorBrush x:Key="PrimaryHoverBrush"
-                         Color="#896DFF"/>
-
-        <SolidColorBrush x:Key="DangerBrush"
-                         Color="#8D3745"/>
-
-        <SolidColorBrush x:Key="TextPrimary"
-                         Color="#F4F4F5"/>
-
-        <SolidColorBrush x:Key="TextSecondary"
-                         Color="#9BA4B5"/>
-
-        <SolidColorBrush x:Key="SuccessBrush"
-                         Color="#45C486"/>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
 
 
         <!-- =========================================================
@@ -62,7 +35,7 @@
                     Value="Bold"/>
 
             <Setter Property="Foreground"
-                    Value="{StaticResource TextPrimary}"/>
+                    Value="{DynamicResource TextPrimary}"/>
 
         </Style>
 
@@ -78,7 +51,7 @@
                     Value="14"/>
 
             <Setter Property="Foreground"
-                    Value="{StaticResource TextSecondary}"/>
+                    Value="{DynamicResource TextSecondary}"/>
 
         </Style>
 
@@ -97,7 +70,7 @@
                     Value="SemiBold"/>
 
             <Setter Property="Foreground"
-                    Value="{StaticResource TextPrimary}"/>
+                    Value="{DynamicResource TextPrimary}"/>
 
         </Style>
 
@@ -116,7 +89,7 @@
                     Value="Medium"/>
 
             <Setter Property="Foreground"
-                    Value="{StaticResource TextSecondary}"/>
+                    Value="{DynamicResource TextSecondary}"/>
 
         </Style>
 
@@ -128,13 +101,13 @@
         <Style TargetType="TextBox">
 
             <Setter Property="Background"
-                    Value="{StaticResource InputBackground}"/>
+                    Value="{DynamicResource InputBackground}"/>
 
             <Setter Property="Foreground"
-                    Value="{StaticResource TextPrimary}"/>
+                    Value="{DynamicResource TextPrimary}"/>
 
             <Setter Property="BorderBrush"
-                    Value="{StaticResource BorderBrushDark}"/>
+                    Value="{DynamicResource BorderBrushDark}"/>
 
             <Setter Property="BorderThickness"
                     Value="1"/>
@@ -149,7 +122,7 @@
                     Value="Center"/>
 
             <Setter Property="CaretBrush"
-                    Value="{StaticResource TextPrimary}"/>
+                    Value="{DynamicResource TextPrimary}"/>
 
         </Style>
 
@@ -162,7 +135,7 @@
                TargetType="Button">
 
             <Setter Property="Background"
-                    Value="{StaticResource PrimaryBrush}"/>
+                    Value="{DynamicResource PrimaryBrush}"/>
 
             <Setter Property="Foreground"
                     Value="White"/>
@@ -206,7 +179,7 @@
 
                                 <Setter TargetName="ButtonBorder"
                                         Property="Background"
-                                        Value="{StaticResource PrimaryHoverBrush}"/>
+                                        Value="{DynamicResource PrimaryHoverBrush}"/>
 
                             </Trigger>
 
@@ -248,10 +221,64 @@
                BasedOn="{StaticResource PrimaryButtonStyle}">
 
             <Setter Property="Background"
-                    Value="#252A34"/>
+                    Value="{DynamicResource SurfaceButtonBrush}"/>
 
             <Setter Property="Foreground"
-                    Value="#E4E7EC"/>
+                    Value="{DynamicResource TextPrimary}"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="9"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="{DynamicResource SurfaceButtonHoverBrush}"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.8"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled"
+                                     Value="False">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.35"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
 
         </Style>
 
@@ -265,7 +292,7 @@
                BasedOn="{StaticResource PrimaryButtonStyle}">
 
             <Setter Property="Background"
-                    Value="{StaticResource DangerBrush}"/>
+                    Value="{DynamicResource DangerBrush}"/>
 
         </Style>
 
@@ -277,7 +304,20 @@
         <Style TargetType="CheckBox">
 
             <Setter Property="Foreground"
-                    Value="{StaticResource TextPrimary}"/>
+                    Value="{DynamicResource TextPrimary}"/>
+
+            <Setter Property="FontSize"
+                    Value="13"/>
+
+            <Setter Property="VerticalAlignment"
+                    Value="Center"/>
+
+        </Style>
+
+        <Style TargetType="RadioButton">
+
+            <Setter Property="Foreground"
+                    Value="{DynamicResource TextPrimary}"/>
 
             <Setter Property="FontSize"
                     Value="13"/>
@@ -289,16 +329,370 @@
 
 
         <!-- =========================================================
+             SCROLLBAR (dark theme)
+             ========================================================= -->
+
+        <Style x:Key="ScrollBarThumbStyle"
+               TargetType="Thumb">
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Thumb">
+
+                        <Border Background="{DynamicResource ScrollThumbBrush}"
+                                CornerRadius="4"/>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+        <Style TargetType="ScrollBar">
+
+            <Setter Property="Background"
+                    Value="Transparent"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="ScrollBar">
+
+                        <Grid Background="Transparent">
+
+                            <Track x:Name="PART_Track"
+                                   Orientation="{TemplateBinding Orientation}"
+                                   IsDirectionReversed="True">
+
+                                <Track.DecreaseRepeatButton>
+
+                                    <RepeatButton Command="ScrollBar.PageUpCommand"
+                                                  Opacity="0"
+                                                  Focusable="False"/>
+
+                                </Track.DecreaseRepeatButton>
+
+                                <Track.Thumb>
+
+                                    <Thumb Style="{StaticResource ScrollBarThumbStyle}"/>
+
+                                </Track.Thumb>
+
+                                <Track.IncreaseRepeatButton>
+
+                                    <RepeatButton Command="ScrollBar.PageDownCommand"
+                                                  Opacity="0"
+                                                  Focusable="False"/>
+
+                                </Track.IncreaseRepeatButton>
+
+                            </Track>
+
+                        </Grid>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+            <Style.Triggers>
+
+                <Trigger Property="Orientation"
+                         Value="Vertical">
+
+                    <Setter Property="Width"
+                            Value="10"/>
+
+                </Trigger>
+
+                <Trigger Property="Orientation"
+                         Value="Horizontal">
+
+                    <Setter Property="Height"
+                            Value="10"/>
+
+                </Trigger>
+
+            </Style.Triggers>
+
+        </Style>
+
+
+        <!-- =========================================================
+             COMBOBOX (dark theme)
+             ========================================================= -->
+
+        <Style TargetType="ComboBoxItem">
+
+            <Setter Property="Background"
+                    Value="Transparent"/>
+
+            <Setter Property="Foreground"
+                    Value="{DynamicResource TextPrimary}"/>
+
+            <Setter Property="Padding"
+                    Value="10,8"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="ComboBoxItem">
+
+                        <Border x:Name="ItemBorder"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsHighlighted"
+                                     Value="True">
+
+                                <Setter TargetName="ItemBorder"
+                                        Property="Background"
+                                        Value="{DynamicResource CardBackgroundHover}"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsSelected"
+                                     Value="True">
+
+                                <Setter TargetName="ItemBorder"
+                                        Property="Background"
+                                        Value="{DynamicResource AccentSoftBrush}"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+        <Style TargetType="ComboBox">
+
+            <Setter Property="Background"
+                    Value="{DynamicResource InputBackground}"/>
+
+            <Setter Property="Foreground"
+                    Value="{DynamicResource TextPrimary}"/>
+
+            <Setter Property="BorderBrush"
+                    Value="{DynamicResource BorderBrushDark}"/>
+
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+
+            <Setter Property="FontSize"
+                    Value="13"/>
+
+            <Setter Property="Padding"
+                    Value="12,0"/>
+
+            <Setter Property="VerticalContentAlignment"
+                    Value="Center"/>
+
+            <Setter Property="MaxDropDownHeight"
+                    Value="320"/>
+
+            <Setter Property="SnapsToDevicePixels"
+                    Value="True"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="ComboBox">
+
+                        <Grid>
+
+                            <Border x:Name="ComboBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="6"/>
+
+                            <Grid Margin="{TemplateBinding Padding}">
+
+                                <Grid.ColumnDefinitions>
+
+                                    <ColumnDefinition Width="*"/>
+
+                                    <ColumnDefinition Width="24"/>
+
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox x:Name="PART_EditableTextBox"
+                                         Grid.Column="0"
+                                         Background="Transparent"
+                                         Foreground="{TemplateBinding Foreground}"
+                                         BorderThickness="0"
+                                         VerticalContentAlignment="Center"
+                                         CaretBrush="{DynamicResource TextPrimary}"
+                                         Visibility="Hidden"/>
+
+                                <ContentPresenter x:Name="ContentSite"
+                                                  Grid.Column="0"
+                                                  Content="{TemplateBinding SelectionBoxItem}"
+                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                  ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                                  VerticalAlignment="Center"
+                                                  IsHitTestVisible="False"/>
+
+                                <ToggleButton x:Name="ToggleButton"
+                                              Grid.Column="1"
+                                              Focusable="False"
+                                              ClickMode="Press"
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+
+                                    <ToggleButton.Template>
+
+                                        <ControlTemplate TargetType="ToggleButton">
+
+                                            <Border Background="Transparent">
+
+                                                <Path Data="M 0 0 L 4 4 L 8 0 Z"
+                                                      Fill="{DynamicResource TextSecondary}"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+
+                                            </Border>
+
+                                        </ControlTemplate>
+
+                                    </ToggleButton.Template>
+
+                                </ToggleButton>
+
+                            </Grid>
+
+                            <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Slide">
+
+                                <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        Background="{DynamicResource CardBackground}"
+                                        BorderBrush="{DynamicResource BorderBrushDark}"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Margin="0,4,0,0">
+
+                                    <ScrollViewer SnapsToDevicePixels="True">
+
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+
+                                    </ScrollViewer>
+
+                                </Border>
+
+                            </Popup>
+
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsEditable"
+                                     Value="True">
+
+                                <Setter TargetName="PART_EditableTextBox"
+                                        Property="Visibility"
+                                        Value="Visible"/>
+
+                                <Setter TargetName="ContentSite"
+                                        Property="Visibility"
+                                        Value="Hidden"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="ComboBorder"
+                                        Property="BorderBrush"
+                                        Value="{DynamicResource BorderHoverBrush}"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled"
+                                     Value="False">
+
+                                <Setter TargetName="ComboBorder"
+                                        Property="Opacity"
+                                        Value="0.5"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+
+        <!-- =========================================================
              PROGRESS BAR
              ========================================================= -->
 
         <Style TargetType="ProgressBar">
 
             <Setter Property="Background"
-                    Value="#292E38"/>
+                    Value="{DynamicResource ProgressTrackBrush}"/>
 
             <Setter Property="Foreground"
-                    Value="{StaticResource PrimaryBrush}"/>
+                    Value="{DynamicResource PrimaryBrush}"/>
+
+            <Setter Property="Height"
+                    Value="8"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="ProgressBar">
+
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4">
+
+                            <Grid ClipToBounds="True">
+
+                                <Border Name="PART_Track"/>
+
+                                <Border Name="PART_Indicator"
+                                        Background="{TemplateBinding Foreground}"
+                                        CornerRadius="4"
+                                        HorizontalAlignment="Left"/>
+
+                            </Grid>
+
+                        </Border>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
 
         </Style>
 
@@ -310,13 +704,13 @@
         <Style TargetType="DataGrid">
 
             <Setter Property="Background"
-                    Value="{StaticResource CardBackground}"/>
+                    Value="{DynamicResource CardBackground}"/>
 
             <Setter Property="Foreground"
-                    Value="{StaticResource TextPrimary}"/>
+                    Value="{DynamicResource TextPrimary}"/>
 
             <Setter Property="BorderBrush"
-                    Value="{StaticResource BorderBrushDark}"/>
+                    Value="{DynamicResource BorderBrushDark}"/>
 
             <Setter Property="BorderThickness"
                     Value="1"/>
@@ -325,16 +719,16 @@
                     Value="Horizontal"/>
 
             <Setter Property="HorizontalGridLinesBrush"
-                    Value="#2A3039"/>
+                    Value="{DynamicResource BorderBrushDark}"/>
 
             <Setter Property="VerticalGridLinesBrush"
-                    Value="#2A3039"/>
+                    Value="{DynamicResource BorderBrushDark}"/>
 
             <Setter Property="RowBackground"
-                    Value="{StaticResource CardBackground}"/>
+                    Value="{DynamicResource CardBackground}"/>
 
             <Setter Property="AlternatingRowBackground"
-                    Value="#1D222A"/>
+                    Value="{DynamicResource RowAltBrush}"/>
 
             <Setter Property="FontSize"
                     Value="13"/>
@@ -349,10 +743,10 @@
         <Style TargetType="DataGridColumnHeader">
 
             <Setter Property="Background"
-                    Value="#20252E"/>
+                    Value="{DynamicResource CardBackgroundHover}"/>
 
             <Setter Property="Foreground"
-                    Value="#AEB6C5"/>
+                    Value="{DynamicResource TextSecondary}"/>
 
             <Setter Property="FontSize"
                     Value="12"/>
@@ -364,7 +758,7 @@
                     Value="10,8"/>
 
             <Setter Property="BorderBrush"
-                    Value="{StaticResource BorderBrushDark}"/>
+                    Value="{DynamicResource BorderBrushDark}"/>
 
             <Setter Property="BorderThickness"
                     Value="0,0,0,1"/>
@@ -379,10 +773,10 @@
         <Style TargetType="DataGridRow">
 
             <Setter Property="Background"
-                    Value="{StaticResource CardBackground}"/>
+                    Value="{DynamicResource CardBackground}"/>
 
             <Setter Property="Foreground"
-                    Value="{StaticResource TextPrimary}"/>
+                    Value="{DynamicResource TextPrimary}"/>
 
             <Setter Property="BorderThickness"
                     Value="0"/>
@@ -393,7 +787,7 @@
                          Value="True">
 
                     <Setter Property="Background"
-                            Value="{StaticResource CardBackgroundHover}"/>
+                            Value="{DynamicResource CardBackgroundHover}"/>
 
                 </Trigger>
 
@@ -401,7 +795,7 @@
                          Value="True">
 
                     <Setter Property="Background"
-                            Value="#30284E"/>
+                            Value="{DynamicResource AccentSoftBrush}"/>
 
                 </Trigger>
 
@@ -417,7 +811,7 @@
         <Style TargetType="DataGridCell">
 
             <Setter Property="Foreground"
-                    Value="{StaticResource TextPrimary}"/>
+                    Value="{DynamicResource TextPrimary}"/>
 
             <Setter Property="Background"
                     Value="Transparent"/>
@@ -437,7 +831,233 @@
          ROOT
          ============================================================= -->
 
-    <Grid Margin="18">
+        <TabControl Margin="18"
+                    x:Name="MainTabs"
+                    TabStripPlacement="Left"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    PreviewKeyDown="Window_PreviewKeyDown"
+                    PreviewMouseWheel="Window_PreviewMouseWheel">
+
+        <TabControl.Template>
+
+            <ControlTemplate TargetType="TabControl">
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+
+                        <ColumnDefinition Width="Auto"/>
+
+                        <ColumnDefinition Width="14"/>
+
+                        <ColumnDefinition Width="*"/>
+
+                    </Grid.ColumnDefinitions>
+
+                    <!-- SIDEBAR: TAB HEADERS -->
+
+                    <Border Grid.Column="0"
+                            BorderBrush="{DynamicResource BorderBrushDark}"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="12"
+                            Width="190"
+                            Background="{DynamicResource SidebarGlassBrush}">
+
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+
+                                <RowDefinition Height="Auto"/>
+
+                                <RowDefinition Height="*"/>
+
+                                <RowDefinition Height="Auto"/>
+
+                            </Grid.RowDefinitions>
+
+                            <!-- BRAND -->
+
+                            <StackPanel Grid.Row="0"
+                                        Margin="6,4,6,20">
+
+                                <TextBlock
+                                    Text="MangaDownloader"
+                                    FontSize="16"
+                                    FontWeight="Bold"
+                                    Foreground="{DynamicResource TextPrimary}"/>
+
+                                <TextBlock
+                                    Text="Manga • Video • CBZ"
+                                    FontSize="11"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Margin="0,3,0,0"/>
+
+                            </StackPanel>
+
+                            <!-- NAV ITEMS -->
+
+                            <StackPanel Grid.Row="1"
+                                        IsItemsHost="True"/>
+
+                            <!-- FOOTER -->
+
+                            <StackPanel Grid.Row="2"
+                                        Margin="0,20,0,2">
+
+                                <CheckBox
+                                    Content="Nền tối"
+                                    IsChecked="{Binding IsDarkTheme}"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    Margin="6,0,0,10"/>
+
+                                <Button
+                                    Content="Đổi mã PIN"
+                                    Height="30"
+                                    Padding="10,0"
+                                    HorizontalAlignment="Left"
+                                    Click="ChangePin_Click"
+                                    Cursor="Hand"
+                                    Background="{DynamicResource SurfaceButtonBrush}"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    BorderThickness="0"
+                                    FontSize="12"
+                                    Margin="0,0,0,10"/>
+
+                                <TextBlock
+                                    Text="v1.0"
+                                    FontSize="11"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    Margin="6,0,6,2"/>
+
+                            </StackPanel>
+
+                        </Grid>
+
+                    </Border>
+
+                    <Rectangle Grid.Column="1"
+                               Width="1"
+                               Fill="{DynamicResource BorderBrushDark}"/>
+
+                    <!-- TAB CONTENT -->
+
+                    <ContentPresenter Grid.Column="2"
+                                      ContentSource="SelectedContent"/>
+
+                </Grid>
+
+            </ControlTemplate>
+
+        </TabControl.Template>
+
+        <TabControl.Resources>
+
+            <Style TargetType="TabItem">
+
+                <Setter Property="Foreground"
+                        Value="{DynamicResource TextSecondary}"/>
+
+                <Setter Property="FontSize"
+                        Value="14"/>
+
+                <Setter Property="FontWeight"
+                        Value="SemiBold"/>
+
+                <Setter Property="Padding"
+                        Value="14,10"/>
+
+                <Setter Property="Margin"
+                        Value="0,0,0,4"/>
+
+                <Setter Property="Template">
+
+                    <Setter.Value>
+
+                        <ControlTemplate TargetType="TabItem">
+
+                            <Border x:Name="TabBorder"
+                                    Background="Transparent"
+                                    CornerRadius="10"
+                                    Padding="{TemplateBinding Padding}">
+
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+
+                                        <ColumnDefinition Width="Auto"/>
+
+                                        <ColumnDefinition Width="*"/>
+
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- ACTIVE INDICATOR -->
+
+                                    <Border x:Name="Indicator"
+                                            Width="3"
+                                            Height="18"
+                                            CornerRadius="2"
+                                            Background="Transparent"
+                                            Margin="0,0,10,0"
+                                            VerticalAlignment="Center"/>
+
+                                    <ContentPresenter
+                                        Grid.Column="1"
+                                        ContentSource="Header"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"/>
+
+                                </Grid>
+
+                            </Border>
+
+                            <ControlTemplate.Triggers>
+
+                                <Trigger Property="IsMouseOver"
+                                         Value="True">
+
+                                    <Setter TargetName="TabBorder"
+                                            Property="Background"
+                                            Value="{DynamicResource CardBackgroundHover}"/>
+
+                                </Trigger>
+
+                                <Trigger Property="IsSelected"
+                                         Value="True">
+
+                                    <Setter TargetName="TabBorder"
+                                            Property="Background"
+                                            Value="{DynamicResource AccentSoftBrush}"/>
+
+                                    <Setter TargetName="Indicator"
+                                            Property="Background"
+                                            Value="{DynamicResource PrimaryBrush}"/>
+
+                                    <Setter Property="Foreground"
+                                            Value="{DynamicResource PrimaryBrush}"/>
+
+                                </Trigger>
+
+                            </ControlTemplate.Triggers>
+
+                        </ControlTemplate>
+
+                    </Setter.Value>
+
+                </Setter>
+
+            </Style>
+
+        </TabControl.Resources>
+
+        <!-- =========================================================
+             TAB: MANGA
+             ========================================================= -->
+
+        <TabItem Header="Manga">
+
+    <Grid Margin="0">
 
         <Grid.ColumnDefinitions>
 
@@ -470,9 +1090,6 @@
                 <!-- DOWNLOAD OPTIONS -->
                 <RowDefinition Height="Auto"/>
 
-                <!-- WEBSITE -->
-                <RowDefinition Height="Auto"/>
-
                 <!-- REMAINING SPACE -->
                 <RowDefinition Height="*"/>
 
@@ -503,8 +1120,8 @@
                  ===================================================== -->
 
             <Border Grid.Row="1"
-                    Background="{StaticResource CardBackground}"
-                    BorderBrush="{StaticResource BorderBrushDark}"
+                    Background="{DynamicResource CardBackground}"
+                    BorderBrush="{DynamicResource BorderBrushDark}"
                     BorderThickness="1"
                     CornerRadius="14"
                     Padding="22"
@@ -525,10 +1142,10 @@
                     <!-- TITLE -->
 
                     <TextBlock
+                        Grid.Row="0"
                         Text="Nguồn truyện"
                         Style="{StaticResource SectionTitleStyle}"
                         Margin="0,0,0,16"/>
-
 
                     <!-- URL -->
 
@@ -635,17 +1252,22 @@
                             </Grid.ColumnDefinitions>
 
 
-                            <TextBox
+                            <ComboBox
                                 Height="44"
+                                IsEditable="True"
+                                ItemsSource="{Binding FolderSuggestions}"
                                 Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}"
+                                Background="{DynamicResource InputBackground}"
+                                Foreground="{DynamicResource TextPrimary}"
+                                BorderBrush="{DynamicResource BorderBrushDark}"
                                 Margin="0,0,12,0"/>
 
 
                             <Button
                                 Grid.Column="1"
-                                Content="MẶC ĐỊNH"
+                                Content="CHỌN..."
                                 Height="44"
-                                Click="DefaultFolder_Click"
+                                Command="{Binding BrowseFolderCommand}"
                                 Style="{StaticResource SecondaryButtonStyle}"/>
 
                         </Grid>
@@ -662,8 +1284,8 @@
                  ===================================================== -->
 
             <Border Grid.Row="2"
-                    Background="{StaticResource CardBackground}"
-                    BorderBrush="{StaticResource BorderBrushDark}"
+                    Background="{DynamicResource CardBackground}"
+                    BorderBrush="{DynamicResource BorderBrushDark}"
                     BorderThickness="1"
                     CornerRadius="14"
                     Padding="22"
@@ -741,130 +1363,50 @@
                     </Grid>
 
 
-                    <!-- CBZ -->
+                    <!-- SAVE MODE -->
 
-                    <CheckBox
-                        Grid.Row="2"
-                        Content="Tạo CBZ cho từng chapter"
-                        FontSize="14"
-                        IsChecked="{Binding CreateCbz}"/>
+                    <StackPanel Grid.Row="2">
 
-                </Grid>
+                        <TextBlock
+                            Text="Kiểu lưu"
+                            Style="{StaticResource LabelStyle}"
+                            FontSize="14"
+                            Margin="0,0,0,8"/>
 
-            </Border>
+                        <StackPanel Orientation="Horizontal">
 
+                            <RadioButton
+                                Content="Tải cả hai"
+                                GroupName="SaveMode"
+                                Foreground="{DynamicResource TextPrimary}"
+                                FontSize="14"
+                                IsChecked="{Binding SaveBoth, Mode=OneWay}"
+                                Margin="0,0,22,0"/>
 
-            <!-- =====================================================
-                 WEBSITE ĐƯỢC HỖ TRỢ - DƯỚI CÙNG
-                 ===================================================== -->
+                            <RadioButton
+                                Content="Chỉ tải ảnh"
+                                GroupName="SaveMode"
+                                Foreground="{DynamicResource TextPrimary}"
+                                FontSize="14"
+                                IsChecked="{Binding SaveImagesOnly, Mode=OneWay}"
+                                Margin="0,0,22,0"/>
 
-            <Border Grid.Row="3"
-                    Background="{StaticResource CardBackground}"
-                    BorderBrush="{StaticResource BorderBrushDark}"
-                    BorderThickness="1"
-                    CornerRadius="14"
-                    Padding="18"
-                    Margin="0,0,0,12">
-
-                <Grid>
-
-                    <Grid.RowDefinitions>
-
-                        <RowDefinition Height="Auto"/>
-
-                        <RowDefinition Height="Auto"/>
-
-                    </Grid.RowDefinitions>
-
-
-                    <!-- WEBSITE HEADER -->
-
-                    <Grid Grid.Row="0"
-                          Margin="0,0,0,10">
-
-                        <Grid.ColumnDefinitions>
-
-                            <ColumnDefinition Width="*"/>
-
-                            <ColumnDefinition Width="Auto"/>
-
-                        </Grid.ColumnDefinitions>
-
-
-                        <StackPanel>
-
-                            <TextBlock
-                                Text="Website được hỗ trợ"
-                                Style="{StaticResource SectionTitleStyle}"/>
-
-                            <TextBlock
-                                Text="Các nguồn manga có thể sử dụng"
-                                FontSize="11"
-                                Foreground="{StaticResource TextSecondary}"
-                                Margin="0,3,0,0"/>
+                            <RadioButton
+                                Content="Chỉ tải CBZ"
+                                GroupName="SaveMode"
+                                Foreground="{DynamicResource TextPrimary}"
+                                FontSize="14"
+                                IsChecked="{Binding SaveCbzOnly, Mode=OneWay}"/>
 
                         </StackPanel>
 
-
-                        <!-- NUMBER -->
-
-                        <Border
-                            Grid.Column="1"
-                            Background="#252A34"
-                            CornerRadius="14"
-                            Padding="10,5"
-                            VerticalAlignment="Center">
-
-                            <TextBlock
-                                Text="1 website"
-                                FontSize="11"
-                                Foreground="{StaticResource TextSecondary}"/>
-
-                        </Border>
-
-                    </Grid>
-
-
-                    <!-- WEBSITE LIST -->
-
-                    <WrapPanel
-                        Grid.Row="1">
-
-                        <Border
-                            Background="#252A34"
-                            BorderBrush="#343B48"
-                            BorderThickness="1"
-                            CornerRadius="8"
-                            Padding="12,7">
-
-                            <StackPanel
-                                Orientation="Horizontal">
-
-                                <Ellipse
-                                    Width="7"
-                                    Height="7"
-                                    Fill="{StaticResource SuccessBrush}"
-                                    VerticalAlignment="Center"
-                                    Margin="0,0,7,0"/>
-
-                                <TextBlock
-                                    Text="TruyenQQKO"
-                                    FontSize="12"
-                                    Foreground="{StaticResource TextPrimary}"
-                                    VerticalAlignment="Center"/>
-
-                            </StackPanel>
-
-                        </Border>
-
-                    </WrapPanel>
+                    </StackPanel>
 
                 </Grid>
 
             </Border>
 
         </Grid>
-
 
         <!-- =========================================================
              RIGHT COLUMN
@@ -891,8 +1433,8 @@
                  ===================================================== -->
 
             <Border Grid.Row="0"
-                    Background="{StaticResource CardBackground}"
-                    BorderBrush="{StaticResource BorderBrushDark}"
+                    Background="{DynamicResource CardBackground}"
+                    BorderBrush="{DynamicResource BorderBrushDark}"
                     BorderThickness="1"
                     CornerRadius="14"
                     Padding="18"
@@ -932,7 +1474,7 @@
                             <TextBlock
                                 Text="Theo dõi trạng thái tải xuống"
                                 FontSize="13"
-                                Foreground="{StaticResource TextSecondary}"
+                                Foreground="{DynamicResource TextSecondary}"
                                 Margin="0,4,0,0"/>
 
                         </StackPanel>
@@ -942,7 +1484,7 @@
 
                         <Border
                             Grid.Column="1"
-                            Background="#252A34"
+                            Background="{DynamicResource CardBackgroundHover}"
                             CornerRadius="16"
                             Padding="12,6"
                             VerticalAlignment="Center">
@@ -950,7 +1492,7 @@
                             <TextBlock
                                 Text="{Binding Chapters.Count, StringFormat={}{0} chapters}"
                                 FontSize="12"
-                                Foreground="{StaticResource TextSecondary}"/>
+                                Foreground="{DynamicResource TextSecondary}"/>
 
                         </Border>
 
@@ -1033,7 +1575,7 @@
                                                 Grid.Column="1"
                                                 Text="{Binding Progress, StringFormat={}{0:0}%}"
                                                 FontSize="10"
-                                                Foreground="{StaticResource TextSecondary}"
+                                                Foreground="{DynamicResource TextSecondary}"
                                                 VerticalAlignment="Center"/>
 
                                         </Grid>
@@ -1058,8 +1600,8 @@
                  ===================================================== -->
 
             <Border Grid.Row="1"
-                    Background="{StaticResource CardBackground}"
-                    BorderBrush="{StaticResource BorderBrushDark}"
+                    Background="{DynamicResource CardBackground}"
+                    BorderBrush="{DynamicResource BorderBrushDark}"
                     BorderThickness="1"
                     CornerRadius="14"
                     Padding="18"
@@ -1100,7 +1642,7 @@
                             Grid.Column="1"
                             Text="{Binding OverallText}"
                             FontSize="12"
-                            Foreground="{StaticResource TextSecondary}"/>
+                            Foreground="{DynamicResource TextSecondary}"/>
 
                     </Grid>
 
@@ -1158,8 +1700,8 @@
                  ===================================================== -->
 
             <Border Grid.Row="2"
-                    Background="{StaticResource CardBackground}"
-                    BorderBrush="{StaticResource BorderBrushDark}"
+                    Background="{DynamicResource CardBackground}"
+                    BorderBrush="{DynamicResource BorderBrushDark}"
                     BorderThickness="1"
                     CornerRadius="14"
                     Padding="16">
@@ -1199,7 +1741,7 @@
                             <TextBlock
                                 Text="Thông tin hoạt động của Downloader"
                                 FontSize="11"
-                                Foreground="{StaticResource TextSecondary}"
+                                Foreground="{DynamicResource TextSecondary}"
                                 Margin="0,3,0,0"/>
 
                         </StackPanel>
@@ -1215,13 +1757,13 @@
                             <Ellipse
                                 Width="9"
                                 Height="9"
-                                Fill="{StaticResource SuccessBrush}"
+                                Fill="{DynamicResource SuccessBrush}"
                                 Margin="0,0,7,0"/>
 
                             <TextBlock
                                 Text="Ready"
                                 FontSize="11"
-                                Foreground="{StaticResource TextSecondary}"/>
+                                Foreground="{DynamicResource TextSecondary}"/>
 
                         </StackPanel>
 
@@ -1234,9 +1776,9 @@
                         Grid.Row="1"
                         x:Name="LogBox"
                         IsReadOnly="True"
-                        Background="#11141A"
-                        Foreground="#C7CDD8"
-                        BorderBrush="#29303A"
+                        Background="{DynamicResource LogBackgroundBrush}"
+                        Foreground="{DynamicResource LogForegroundBrush}"
+                        BorderBrush="{DynamicResource BorderBrushDark}"
                         BorderThickness="1"
                         VerticalScrollBarVisibility="Auto"
                         HorizontalScrollBarVisibility="Auto"
@@ -1252,5 +1794,912 @@
         </Grid>
 
     </Grid>
+
+        </TabItem>
+
+        <!-- =========================================================
+             TAB: VIDEO
+             ========================================================= -->
+
+        <TabItem Header="Video" x:Name="VideoTab">
+
+            <Grid Margin="0">
+
+                <Grid.ColumnDefinitions>
+
+                    <ColumnDefinition Width="40*"/>
+
+                    <ColumnDefinition Width="12"/>
+
+                    <ColumnDefinition Width="60*"/>
+
+                </Grid.ColumnDefinitions>
+
+                <!-- LEFT: INPUT -->
+
+                <Border Grid.Column="0"
+                        Background="{DynamicResource CardBackground}"
+                        BorderBrush="{DynamicResource BorderBrushDark}"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="22"
+                        VerticalAlignment="Top">
+
+                    <StackPanel>
+
+                        <TextBlock
+                            Text="Tải video"
+                            Style="{StaticResource SectionTitleStyle}"/>
+
+                        <TextBlock
+                            Text="YouTube · Facebook · X (Twitter) và hơn 1000 website khác"
+                            FontSize="12"
+                            Foreground="{DynamicResource TextSecondary}"
+                            Margin="0,4,0,18"/>
+
+                        <!-- URL -->
+
+                        <TextBlock
+                            Text="URL video"
+                            Style="{StaticResource LabelStyle}"
+                            Margin="0,0,0,6"/>
+
+                        <Grid Margin="0,0,0,12">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="130"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox
+                                Height="44"
+                                Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}"
+                                Margin="0,0,12,0"/>
+
+                            <Button
+                                Grid.Column="1"
+                                Content="PHÂN TÍCH"
+                                Height="44"
+                                Command="{Binding AnalyzeCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"/>
+
+                        </Grid>
+
+                        <!-- TITLE -->
+
+                        <TextBlock
+                            Text="Tên video"
+                            Style="{StaticResource LabelStyle}"
+                            Margin="0,0,0,6"/>
+
+                        <TextBox
+                            Height="44"
+                            Text="{Binding Title}"
+                            IsReadOnly="True"
+                            Margin="0,0,0,12"/>
+
+                        <!-- FOLDER -->
+
+                        <TextBlock
+                            Text="Thư mục lưu"
+                            Style="{StaticResource LabelStyle}"
+                            Margin="0,0,0,6"/>
+
+                        <Grid Margin="0,0,0,18">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="130"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <ComboBox
+                                Height="44"
+                                IsEditable="True"
+                                ItemsSource="{Binding FolderSuggestions}"
+                                Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}"
+                                Background="{DynamicResource InputBackground}"
+                                Foreground="{DynamicResource TextPrimary}"
+                                BorderBrush="{DynamicResource BorderBrushDark}"
+                                Margin="0,0,12,0"/>
+
+                            <Button
+                                Grid.Column="1"
+                                Content="CHỌN..."
+                                Height="44"
+                                Command="{Binding DefaultFolderCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"/>
+
+                        </Grid>
+
+                        <!-- TOOL STATUS -->
+
+                        <Border
+                            Background="{DynamicResource InputBackground}"
+                            BorderBrush="{DynamicResource BorderBrushDark}"
+                            BorderThickness="1"
+                            CornerRadius="9"
+                            Padding="12,10">
+
+                            <Grid>
+
+                                <Grid.ColumnDefinitions>
+
+                                    <ColumnDefinition Width="*"/>
+
+                                    <ColumnDefinition Width="Auto"/>
+
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock
+                                    Text="{Binding ToolVersion}"
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    VerticalAlignment="Center"/>
+
+                                <Button
+                                    Grid.Column="1"
+                                    Content="CẬP NHẬT"
+                                    Height="30"
+                                    Padding="12,4"
+                                    Command="{Binding UpdateToolCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"/>
+
+                            </Grid>
+
+                        </Border>
+
+                        <CheckBox
+                            Content="Tự động cập nhật yt-dlp khi khởi động"
+                            IsChecked="{Binding AutoUpdate}"
+                            Margin="0,12,0,0"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- RIGHT: FORMATS + PROGRESS + LOG -->
+
+                <Grid Grid.Column="2">
+
+                    <Grid.RowDefinitions>
+
+                        <RowDefinition Height="*"/>
+
+                        <RowDefinition Height="125"/>
+
+                        <RowDefinition Height="190"/>
+
+                    </Grid.RowDefinitions>
+
+                    <!-- FORMATS -->
+
+                    <Border Grid.Row="0"
+                            Background="{DynamicResource CardBackground}"
+                            BorderBrush="{DynamicResource BorderBrushDark}"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="18"
+                            Margin="0,0,0,12">
+
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+
+                                <RowDefinition Height="Auto"/>
+
+                                <RowDefinition Height="*"/>
+
+                            </Grid.RowDefinitions>
+
+                            <Grid Margin="0,0,0,14">
+
+                                <Grid.ColumnDefinitions>
+
+                                    <ColumnDefinition Width="*"/>
+
+                                    <ColumnDefinition Width="Auto"/>
+
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel>
+
+                                    <TextBlock
+                                        Text="Chọn chất lượng"
+                                        Style="{StaticResource SectionTitleStyle}"/>
+
+                                    <TextBlock
+                                        Text="Chọn format trước khi tải"
+                                        FontSize="13"
+                                        Foreground="{DynamicResource TextSecondary}"
+                                        Margin="0,4,0,0"/>
+
+                                </StackPanel>
+
+                                <Border
+                                    Grid.Column="1"
+                                    Background="{DynamicResource CardBackgroundHover}"
+                                    CornerRadius="16"
+                                    Padding="12,6"
+                                    VerticalAlignment="Center">
+
+                                    <TextBlock
+                                        Text="{Binding Formats.Count, StringFormat={}{0} formats}"
+                                        FontSize="12"
+                                        Foreground="{DynamicResource TextSecondary}"/>
+
+                                </Border>
+
+                            </Grid>
+
+                            <DataGrid
+                                Grid.Row="1"
+                                ItemsSource="{Binding Formats}"
+                                SelectedItem="{Binding SelectedFormat}"
+                                AutoGenerateColumns="False"
+                                IsReadOnly="True"
+                                CanUserAddRows="False"
+                                HeadersVisibility="Column"
+                                SelectionMode="Single">
+
+                                <DataGrid.Columns>
+
+                                    <DataGridTextColumn
+                                        Header="CHẤT LƯỢNG"
+                                        Binding="{Binding DisplayName}"
+                                        Width="*"/>
+
+                                    <DataGridTextColumn
+                                        Header="ID"
+                                        Binding="{Binding FormatId}"
+                                        Width="120"/>
+
+                                </DataGrid.Columns>
+
+                            </DataGrid>
+
+                        </Grid>
+
+                    </Border>
+
+                    <!-- PROGRESS -->
+
+                    <Border Grid.Row="1"
+                            Background="{DynamicResource CardBackground}"
+                            BorderBrush="{DynamicResource BorderBrushDark}"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="18"
+                            Margin="0,0,0,12">
+
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+
+                                <RowDefinition Height="Auto"/>
+
+                                <RowDefinition Height="*"/>
+
+                            </Grid.RowDefinitions>
+
+                            <Grid Margin="0,0,0,10">
+
+                                <Grid.ColumnDefinitions>
+
+                                    <ColumnDefinition Width="*"/>
+
+                                    <ColumnDefinition Width="Auto"/>
+
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock
+                                    Text="Download Progress"
+                                    FontSize="15"
+                                    FontWeight="SemiBold"/>
+
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Text="{Binding ProgressText}"
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondary}"/>
+
+                            </Grid>
+
+                            <Grid Grid.Row="1">
+
+                                <Grid.ColumnDefinitions>
+
+                                    <ColumnDefinition Width="*"/>
+
+                                    <ColumnDefinition Width="170"/>
+
+                                    <ColumnDefinition Width="88"/>
+
+                                </Grid.ColumnDefinitions>
+
+                                <ProgressBar
+                                    Grid.Column="0"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    Value="{Binding Progress, Mode=OneWay}"
+                                    Height="8"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,14,0"/>
+
+                                <Button
+                                    Grid.Column="1"
+                                    Content="TẢI VIDEO"
+                                    Height="40"
+                                    Command="{Binding DownloadCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Margin="0,0,10,0"/>
+
+                                <Button
+                                    Grid.Column="2"
+                                    Content="HỦY"
+                                    Height="40"
+                                    Command="{Binding CancelCommand}"
+                                    Style="{StaticResource DangerButtonStyle}"/>
+
+                            </Grid>
+
+                        </Grid>
+
+                    </Border>
+
+                    <!-- LOG -->
+
+                    <Border Grid.Row="2"
+                            Background="{DynamicResource CardBackground}"
+                            BorderBrush="{DynamicResource BorderBrushDark}"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="16">
+
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+
+                                <RowDefinition Height="Auto"/>
+
+                                <RowDefinition Height="*"/>
+
+                            </Grid.RowDefinitions>
+
+                            <TextBlock
+                                Text="Activity Log"
+                                FontSize="15"
+                                FontWeight="SemiBold"
+                                Margin="0,0,0,8"/>
+
+                            <TextBox
+                                Grid.Row="1"
+                                x:Name="VideoLogBox"
+                                IsReadOnly="True"
+                                Background="{DynamicResource LogBackgroundBrush}"
+                                Foreground="{DynamicResource LogForegroundBrush}"
+                                BorderBrush="{DynamicResource BorderBrushDark}"
+                                BorderThickness="1"
+                                VerticalScrollBarVisibility="Auto"
+                                HorizontalScrollBarVisibility="Auto"
+                                TextWrapping="NoWrap"
+                                FontFamily="Consolas"
+                                FontSize="11"
+                                Padding="10"/>
+
+                        </Grid>
+
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+
+        </TabItem>
+
+        <!-- =========================================================
+             TAB: ĐỌC CBZ
+             ========================================================= -->
+
+        <TabItem Header="Đọc CBZ" x:Name="ReaderTab">
+
+            <Grid Margin="0">
+
+                <Grid.ColumnDefinitions>
+
+                    <ColumnDefinition Width="320"/>
+
+                    <ColumnDefinition Width="12"/>
+
+                    <ColumnDefinition Width="*"/>
+
+                </Grid.ColumnDefinitions>
+
+                <!-- LEFT: LIBRARY -->
+
+                <Border Grid.Column="0"
+                        Background="{DynamicResource CardBackground}"
+                        BorderBrush="{DynamicResource BorderBrushDark}"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="16">
+
+                    <Grid>
+
+                        <Grid.RowDefinitions>
+
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+
+                        </Grid.RowDefinitions>
+
+                        <TextBlock
+                            Text="Thư viện CBZ"
+                            Style="{StaticResource SectionTitleStyle}"
+                            Margin="0,0,0,12"/>
+
+                        <!-- FOLDER -->
+
+                        <Grid Grid.Row="1"
+                              Margin="0,0,0,10">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="90"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox
+                                Height="38"
+                                Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}"
+                                Margin="0,0,8,0"/>
+
+                            <Button
+                                Grid.Column="1"
+                                Content="CHỌN..."
+                                Height="38"
+                                Command="{Binding BrowseFolderCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"/>
+
+                        </Grid>
+
+                        <!-- SEARCH -->
+
+                        <TextBox
+                            Grid.Row="2"
+                            Height="34"
+                            Margin="0,0,0,10"
+                            Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                            ToolTip="Lọc truyện theo tên"/>
+
+                        <!-- REFRESH + STATUS -->
+
+                        <Grid Grid.Row="3"
+                              Margin="0,0,0,10">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <Button
+                                Content="LÀM MỚI"
+                                Height="34"
+                                Padding="14,4"
+                                Command="{Binding RefreshCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"/>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Text="{Binding StatusText}"
+                                FontSize="11"
+                                Foreground="{DynamicResource TextSecondary}"
+                                VerticalAlignment="Center"
+                                Margin="10,0,0,0"
+                                TextTrimming="CharacterEllipsis"/>
+
+                        </Grid>
+
+                        <!-- LIBRARY: nhóm theo thư mục truyện -->
+
+                        <ScrollViewer
+                            Grid.Row="4"
+                            VerticalScrollBarVisibility="Auto"
+                            HorizontalScrollBarVisibility="Disabled"
+                            Margin="0,0,0,10">
+
+                            <ItemsControl ItemsSource="{Binding Groups}">
+
+                                <ItemsControl.ItemTemplate>
+
+                                    <DataTemplate>
+
+                                        <StackPanel Margin="0,0,0,6">
+
+                                            <!-- Folder header: bấm để xổ chapter -->
+
+                                            <Button
+                                                Command="{Binding ToggleCommand}"
+                                                HorizontalContentAlignment="Stretch"
+                                                Background="{DynamicResource CardBackgroundHover}"
+                                                Foreground="{DynamicResource TextPrimary}"
+                                                BorderThickness="0"
+                                                Padding="10,8"
+                                                Cursor="Hand">
+
+                                                <Grid>
+
+                                                    <Grid.ColumnDefinitions>
+
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <TextBlock
+                                                        Text="{Binding Chevron}"
+                                                        FontSize="12"
+                                                        Foreground="{DynamicResource TextSecondary}"
+                                                        VerticalAlignment="Center"
+                                                        Margin="0,0,8,0"/>
+
+                                                    <TextBlock
+                                                        Grid.Column="1"
+                                                        Text="{Binding Name}"
+                                                        FontSize="13"
+                                                        FontWeight="SemiBold"
+                                                        TextTrimming="CharacterEllipsis"
+                                                        VerticalAlignment="Center"
+                                                        ToolTip="{Binding FolderPath}"/>
+
+                                                    <TextBlock
+                                                        Grid.Column="2"
+                                                        Text="{Binding CountText}"
+                                                        FontSize="10"
+                                                        Foreground="{DynamicResource TextSecondary}"
+                                                        VerticalAlignment="Center"
+                                                        Margin="8,0,0,0"/>
+
+                                                </Grid>
+
+                                            </Button>
+
+                                            <!-- Chapter list (chỉ hiện khi xổ ra) -->
+
+                                            <ItemsControl
+                                                ItemsSource="{Binding Items}"
+                                                Margin="12,4,0,0"
+                                                Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}">
+
+                                                <ItemsControl.ItemTemplate>
+
+                                                    <DataTemplate>
+
+                                                        <Button
+                                                            Command="{Binding DataContext.OpenChapterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl, AncestorLevel=2}}"
+                                                            CommandParameter="{Binding}"
+                                                            HorizontalContentAlignment="Stretch"
+                                                            Background="Transparent"
+                                                            Foreground="{DynamicResource TextPrimary}"
+                                                            BorderThickness="0"
+                                                            Padding="8,6"
+                                                            Cursor="Hand">
+
+                                                            <StackPanel>
+
+                                                                <TextBlock
+                                                                    Text="{Binding Name}"
+                                                                    FontSize="12"
+                                                                    TextTrimming="CharacterEllipsis"/>
+
+                                                                <TextBlock
+                                                                    Text="{Binding Size}"
+                                                                    FontSize="10"
+                                                                    Foreground="{DynamicResource TextSecondary}"/>
+
+                                                            </StackPanel>
+
+                                                        </Button>
+
+                                                    </DataTemplate>
+
+                                                </ItemsControl.ItemTemplate>
+
+                                            </ItemsControl>
+
+                                        </StackPanel>
+
+                                    </DataTemplate>
+
+                                </ItemsControl.ItemTemplate>
+
+                            </ItemsControl>
+
+                        </ScrollViewer>
+
+                        <Button
+                            Grid.Row="5"
+                            Content="MỞ TRUYỆN"
+                            Height="40"
+                            Command="{Binding OpenCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"/>
+
+                    </Grid>
+
+                </Border>
+
+                <!-- RIGHT: READER -->
+
+                <Border Grid.Column="2"
+                        Background="{DynamicResource CardBackground}"
+                        BorderBrush="{DynamicResource BorderBrushDark}"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="16">
+
+                    <Grid>
+
+                        <Grid.RowDefinitions>
+
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+
+                        </Grid.RowDefinitions>
+
+                        <!-- HEADER: MODE -->
+
+                        <Grid Grid.Row="0"
+                              Margin="0,0,0,12">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="Auto"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+
+                                <TextBlock
+                                    Text="{Binding PageText}"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,14,0"/>
+
+                                <Button
+                                    Content="⏮"
+                                    Width="30"
+                                    Height="28"
+                                    Padding="0"
+                                    Command="{Binding PreviousFileCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    ToolTip="Truyện trước"/>
+
+                                <Button
+                                    Content="⏭"
+                                    Width="30"
+                                    Height="28"
+                                    Padding="0"
+                                    Margin="6,0,0,0"
+                                    Command="{Binding NextFileCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    ToolTip="Truyện sau"/>
+
+                            </StackPanel>
+
+                            <StackPanel
+                                Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                                <TextBlock
+                                    Text="Chế độ xem:"
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,10,0"/>
+
+                                <RadioButton
+                                    Content="Từng trang"
+                                    GroupName="ViewMode"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    IsChecked="{Binding IsSinglePageMode, Mode=OneWay}"
+                                    Checked="SinglePage_Checked"
+                                    Margin="0,0,12,0"/>
+
+                                <RadioButton
+                                    Content="Cuộn dọc"
+                                    GroupName="ViewMode"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    IsChecked="{Binding IsScrollMode, Mode=OneWay}"
+                                    Checked="ScrollMode_Checked"/>
+
+                            </StackPanel>
+
+                        </Grid>
+
+                        <!-- IMAGE: single page -->
+
+                        <Border
+                            Grid.Row="1"
+                            Background="#0B0D12"
+                            CornerRadius="9"
+                            ClipToBounds="True"
+                            Visibility="{Binding IsSinglePageMode, Converter={StaticResource BoolToVisibility}}">
+
+                            <ScrollViewer
+                                x:Name="SinglePageScroll"
+                                HorizontalScrollBarVisibility="Auto"
+                                VerticalScrollBarVisibility="Auto">
+
+                                <Image
+                                    x:Name="PageImage"
+                                    Source="{Binding CurrentImage}"
+                                    Width="{Binding ViewportWidth, ElementName=SinglePageScroll}"
+                                    Stretch="Uniform"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    RenderOptions.BitmapScalingMode="HighQuality">
+
+                                    <Image.LayoutTransform>
+                                        <ScaleTransform ScaleX="{Binding PageScale}" ScaleY="{Binding PageScale}"/>
+                                    </Image.LayoutTransform>
+
+                                </Image>
+
+                            </ScrollViewer>
+
+                        </Border>
+
+                        <!-- IMAGE: vertical scroll -->
+
+                        <Border
+                            Grid.Row="1"
+                            Background="#0B0D12"
+                            CornerRadius="9"
+                            ClipToBounds="True"
+                            Visibility="{Binding IsScrollMode, Converter={StaticResource BoolToVisibility}}">
+
+                            <ScrollViewer
+                                x:Name="ScrollPages"
+                                VerticalScrollBarVisibility="Auto"
+                                HorizontalScrollBarVisibility="Disabled"
+                                PanningMode="VerticalOnly"
+                                ScrollChanged="ScrollPages_ScrollChanged">
+
+                                <ItemsControl ItemsSource="{Binding AllPages}">
+
+                                    <ItemsControl.ItemTemplate>
+
+                                        <DataTemplate>
+
+                                            <Image
+                                                Source="{Binding}"
+                                                Stretch="Uniform"
+                                                StretchDirection="DownOnly"
+                                                HorizontalAlignment="Stretch"
+                                                MaxWidth="{Binding ViewportWidth, RelativeSource={RelativeSource AncestorType=ScrollViewer}}"
+                                                Margin="0,0,0,6"
+                                                RenderOptions.BitmapScalingMode="HighQuality">
+
+                                                <Image.LayoutTransform>
+                                                    <ScaleTransform ScaleX="{Binding DataContext.PageScale, RelativeSource={RelativeSource AncestorType=ItemsControl}}" ScaleY="{Binding DataContext.PageScale, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                                </Image.LayoutTransform>
+
+                                            </Image>
+
+                                        </DataTemplate>
+
+                                    </ItemsControl.ItemTemplate>
+
+                                </ItemsControl>
+
+                            </ScrollViewer>
+
+                        </Border>
+
+                        <!-- NAVIGATION -->
+
+                        <Grid Grid.Row="2"
+                              Margin="0,12,0,0">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <Button
+                                Content="◀ TRƯỚC"
+                                Height="40"
+                                Padding="16,4"
+                                Command="{Binding PreviousCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"/>
+
+                            <!-- ZOOM -->
+                            <StackPanel
+                                Grid.Column="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+
+                                <Button
+                                    Content="−"
+                                    Width="32"
+                                    Height="32"
+                                    Padding="0"
+                                    FontSize="16"
+                                    Command="{Binding ZoomOutCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    ToolTip="Thu nhỏ (-)"/>
+
+                                <Button
+                                    Content="{Binding ZoomText}"
+                                    Height="32"
+                                    Padding="10,0"
+                                    FontSize="12"
+                                    MinWidth="64"
+                                    Margin="6,0"
+                                    Command="{Binding ResetZoomCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    ToolTip="Đặt lại 100% (0)"/>
+
+                                <Button
+                                    Content="+"
+                                    Width="32"
+                                    Height="32"
+                                    Padding="0"
+                                    FontSize="16"
+                                    Command="{Binding ZoomInCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    ToolTip="Phóng to (+)"/>
+
+                                <CheckBox
+                                    Content="Khóa cỡ"
+                                    IsChecked="{Binding LockZoom}"
+                                    Margin="14,0,0,0"
+                                    VerticalAlignment="Center"
+                                    ToolTip="Giữ nguyên mức thu/phóng khi chuyển trang hoặc mở truyện khác"/>
+
+                            </StackPanel>
+
+                            <Button
+                                Grid.Column="2"
+                                Content="SAU ▶"
+                                Height="40"
+                                Padding="16,4"
+                                Command="{Binding NextCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"/>
+
+                        </Grid>
+
+                    </Grid>
+
+                </Border>
+
+            </Grid>
+
+        </TabItem>
+
+    </TabControl>
 
 </Window>

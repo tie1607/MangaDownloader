@@ -4,21 +4,31 @@ using MangaDownloader.Models;
 
 namespace MangaDownloader.Services;
 
+/// <summary>Kiểu lưu khi tải manga: chỉ ảnh, chỉ CBZ, hay cả hai.</summary>
+public enum SaveMode
+{
+    ImagesOnly,
+    CbzOnly,
+    Both
+}
+
 public sealed class DownloadManager
 {
-    private readonly TruyenQQService _service;
+    private IMangaSource _service;
 
-    public DownloadManager(TruyenQQService service)
+    public DownloadManager(IMangaSource service)
     {
         _service = service;
     }
+
+    public void SetSource(IMangaSource service) => _service = service;
 
     public async Task DownloadAsync(
         Manga manga,
         string rootFolder,
         decimal fromChapter,
         decimal toChapter,
-        bool createCbz,
+        SaveMode saveMode,
         Action<Chapter, int, int>? progress,
         Action<string>? log,
         CancellationToken ct)
@@ -93,7 +103,7 @@ public sealed class DownloadManager
                     progress?.Invoke(chapter, chapter.Downloaded, chapter.Total);
                 }
 
-                if (createCbz)
+                if (saveMode != SaveMode.ImagesOnly)
                 {
                     chapter.Status = "Đang tạo CBZ...";
                     var cbzFolder = Path.Combine(mangaFolder, "cbz_files");
@@ -111,11 +121,29 @@ public sealed class DownloadManager
                         ZipFile.CreateFromDirectory(
                             chapterFolder,
                             cbz,
-                            CompressionLevel.NoCompression,
+                            saveMode == SaveMode.CbzOnly
+                                ? CompressionLevel.Optimal
+                                : CompressionLevel.NoCompression,
                             false);
 
                         log?.Invoke(
                             $"[OK] Chương {chapter.Number}: Đã tạo CBZ.");
+
+                        // Chỉ giữ CBZ: xóa thư mục ảnh sau khi nén thành công.
+                        if (saveMode == SaveMode.CbzOnly)
+                        {
+                            try
+                            {
+                                Directory.Delete(chapterFolder, true);
+                                log?.Invoke(
+                                    $"[INFO] Chương {chapter.Number}: Đã xóa thư mục ảnh (chỉ giữ CBZ).");
+                            }
+                            catch (Exception ex)
+                            {
+                                log?.Invoke(
+                                    $"[WARN] Chương {chapter.Number}: không xóa được thư mục ảnh: {ex.Message}");
+                            }
+                        }
                     }
                 }
 
