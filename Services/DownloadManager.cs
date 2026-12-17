@@ -116,15 +116,15 @@ public sealed class DownloadManager
                     }
                     else
                     {
-                        Directory.CreateDirectory(cbzFolder);
+                        // Nén trên thread nền để giao diện không bị đóng băng
+                        // (nhờ vậy vẫn dùng/tải video ở tab khác cùng lúc được).
+                        var level = saveMode == SaveMode.CbzOnly
+                            ? CompressionLevel.Optimal
+                            : CompressionLevel.NoCompression;
 
-                        ZipFile.CreateFromDirectory(
-                            chapterFolder,
-                            cbz,
-                            saveMode == SaveMode.CbzOnly
-                                ? CompressionLevel.Optimal
-                                : CompressionLevel.NoCompression,
-                            false);
+                        await Task.Run(
+                            () => ZipFile.CreateFromDirectory(chapterFolder, cbz, level, false),
+                            ct);
 
                         log?.Invoke(
                             $"[OK] Chương {chapter.Number}: Đã tạo CBZ.");
@@ -134,7 +134,7 @@ public sealed class DownloadManager
                         {
                             try
                             {
-                                Directory.Delete(chapterFolder, true);
+                                await Task.Run(() => Directory.Delete(chapterFolder, true), ct);
                                 log?.Invoke(
                                     $"[INFO] Chương {chapter.Number}: Đã xóa thư mục ảnh (chỉ giữ CBZ).");
                             }

@@ -6,13 +6,14 @@ using System.Text.RegularExpressions;
 
 namespace MangaDownloader.Services;
 
-/// <summary>Một format tải được do yt-dlp trả về.</summary>
+/// <summary>Một mục có thể tải: video (kèm audio tốt nhất) hoặc audio.</summary>
 public sealed class VideoFormat
 {
     public string FormatId { get; init; } = "";
     public string Ext { get; init; } = "";
     public int Height { get; init; }
     public int Width { get; init; }
+    public double? Fps { get; init; }
     public string VCodec { get; init; } = "";
     public string ACodec { get; init; } = "";
     public long? FileSize { get; init; }
@@ -21,6 +22,36 @@ public sealed class VideoFormat
     public bool HasVideo => !string.IsNullOrEmpty(VCodec) && VCodec != "none";
     public bool HasAudio => !string.IsNullOrEmpty(ACodec) && ACodec != "none";
 
+    /// <summary>Chỉ là audio thuần (dùng cho danh sách tải âm thanh).</summary>
+    public bool IsAudioOnly => !HasVideo && HasAudio;
+
+    /// <summary>
+    /// Chất lượng của video: độ phân giải, hoặc chiều cao ước lượng từ
+    /// Width/Note khi yt-dlp không trả về Height (một số mục "story", ảnh...).
+    /// </summary>
+    public int Resolution => Height > 0
+        ? Height
+        : NoteQuality > 0
+            ? NoteQuality
+            : Width > 0 ? (int)Math.Round(Width * 9.0 / 16.0) : 0;
+
+    /// <summary>Số "p" đọc được từ format_note, ví dụ "720p60" -> 720.</summary>
+    private int NoteQuality
+    {
+        get
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(Note, @"(\d{3,4})p");
+            return m.Success && int.TryParse(m.Groups[1].Value, out var value) ? value : 0;
+        }
+    }
+
+    /// <summary>Nhãn chất lượng ngắn, ví dụ "720p".</summary>
+    public string QualityText => Resolution > 0 ? $"{Resolution}p" : "video";
+
+    /// <summary>Chất lượng kèm fps khi cao hơn 30, ví dụ "720p60".</summary>
+    public string QualityWithFps =>
+        Fps is { } fps && fps > 31 ? $"{QualityText}{fps:0}" : QualityText;
+
     public string DisplayName
     {
         get
@@ -28,7 +59,7 @@ public sealed class VideoFormat
             var parts = new List<string>();
 
             if (HasVideo)
-                parts.Add(Height > 0 ? $"{Height}p" : "video");
+                parts.Add(QualityText);
             else
                 parts.Add("audio");
 
@@ -61,6 +92,7 @@ public sealed class VideoFormat
 
 public sealed class VideoInfo
 {
+    public string Id { get; init; } = "";
     public string Title { get; init; } = "";
     public string Uploader { get; init; } = "";
     public double? Duration { get; init; }
@@ -145,6 +177,7 @@ public sealed class VideoService
                     Width = Int(f, "width"),
                     VCodec = Str(f, "vcodec"),
                     ACodec = Str(f, "acodec"),
+                    Fps = Double(f, "fps"),
                     FileSize = Long(f, "filesize") ?? Long(f, "filesize_approx"),
                     Note = Str(f, "format_note")
                 };
@@ -152,32 +185,39 @@ public sealed class VideoService
                 if (!format.HasVideo && !format.HasAudio)
                     continue;
 
-                if (format.HasVideo && format.Height <= 0)
+                if (format.HasVideo && format.Resolution <= 0)
                     continue;
 
                 formats.Add(format);
             }
         }
 
-        // Giữ lựa chọn gọn: mỗi độ phân giải video 1 dòng, cộng vài mục audio.
-        var cleaned = formats
+        // Giữ lựa chọn gọn: mỗi độ phân giải video 1 dòng (ưu tiên bản có sẵn audio,
+        // rồi tới dung lượng lớn hơn), cộng các mục audio thuần.
+        var videos = formats
             .Where(f => f.HasVideo)
-            .GroupBy(f => (f.Height, f.Ext))
+            .GroupBy(f => (f.Resolution, f.Ext))
+            .Select(g => g
+                .OrderByDescending(f => f.HasAudio)
+                .ThenByDescending(f => f.FileSize ?? 0)
+                .First())
+            .OrderByDescending(f => f.Resolution)
+            .ToList();
+
+        var audios = formats
+            .Where(f => f.IsAudioOnly)
+            .GroupBy(f => f.Ext)
             .Select(g => g.OrderByDescending(f => f.FileSize ?? 0).First())
-            .OrderByDescending(f => f.Height)
-            .Concat(formats
-                .Where(f => !f.HasVideo && f.HasAudio)
-                .GroupBy(f => f.Ext)
-                .Select(g => g.First()))
             .ToList();
 
         return new VideoInfo
         {
+            Id = Str(root, "id"),
             Title = Str(root, "title"),
             Uploader = Str(root, "uploader"),
             Duration = root.TryGetProperty("duration", out var d) && d.ValueKind == JsonValueKind.Number
                 ? d.GetDouble() : null,
-            Formats = cleaned
+            Formats = videos.Concat(audios).ToList()
         };
     }
 
@@ -185,12 +225,32 @@ public sealed class VideoService
         string url,
         VideoFormat format,
         string folder,
+        string mediaId,
         Action<int>? progress,
         Action<string>? log,
         CancellationToken ct = default)
     {
         var exe = YtDlpPath ?? throw new InvalidOperationException("Không tìm thấy yt-dlp.exe.");
         Directory.CreateDirectory(folder);
+
+        // Chất lượng của bản tải: dùng để phân biệt các bản của cùng một video
+        // (720p, 1080p, audio-m4a...) và để tránh tải lại.
+        var quality = format.HasVideo ? format.QualityWithFps : "audio-" + format.Ext;
+
+        if (mediaId.Length > 0)
+        {
+            var existing = Directory
+                .EnumerateFiles(folder, $"* [{mediaId}] [{quality}].*")
+                .FirstOrDefault();
+
+            if (existing is not null)
+            {
+                log?.Invoke(
+                    $"[INFO] Đã có bản {quality} của video này, bỏ qua tải lại: {Path.GetFileName(existing)}");
+                progress?.Invoke(100);
+                return;
+            }
+        }
 
         var selector = format.HasVideo && !format.HasAudio
             ? $"{format.FormatId}+bestaudio/{format.FormatId}"
@@ -201,7 +261,12 @@ public sealed class VideoService
             "-f", selector,
             "--no-playlist",
             "--newline",
-            "-o", Path.Combine(folder, "%(title)s.%(ext)s"),
+            // Tải ảnh bìa (bỏ qua nếu nguồn không có) để hiển thị trong app.
+            "--write-thumbnail",
+            // Đổi sang jpg vì WPF không đọc được webp.
+            "--convert-thumbnails", "jpg",
+            // Tên file kèm id video + chất lượng để nhiều bản tải cùng tồn tại.
+            "-o", Path.Combine(folder, "%(title)s [%(id)s] [" + quality + "].%(ext)s"),
         };
 
         if (format.HasVideo)
@@ -301,6 +366,10 @@ public sealed class VideoService
     private static int Int(JsonElement el, string name)
         => el.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number &&
            v.TryGetInt32(out var i) ? i : 0;
+
+    private static double? Double(JsonElement el, string name)
+        => el.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number &&
+           v.TryGetDouble(out var d) ? d : null;
 
     private static long? Long(JsonElement el, string name)
         => el.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number &&

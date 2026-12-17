@@ -32,6 +32,13 @@ public partial class MainWindow : Window
         _videoVm = new VideoViewModel(_settings);
         VideoTab.DataContext = _videoVm;
 
+        // Khi double-click một mục: hiện ảnh bìa trong app và mở trình phát ngoài.
+        _videoVm.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(VideoViewModel.PlayingMedia))
+                ShowPlayingMedia();
+        };
+
         _videoVm.LogAdded += message =>
         {
             Dispatcher.Invoke(() =>
@@ -56,6 +63,117 @@ public partial class MainWindow : Window
     {
         var dialog = new ChangePinWindow(_settings) { Owner = this };
         dialog.ShowDialog();
+    }
+
+    // ---------- Thư viện media ----------
+
+    /// <summary>
+    /// Hiện ảnh bìa của mục vừa double-click trong tab Video,
+    /// rồi mở file bằng trình phát mặc định của Windows.
+    /// </summary>
+    private async void ShowPlayingMedia()
+    {
+        var item = _videoVm.PlayingMedia;
+
+        if (item is null)
+        {
+            PlayerThumbnail.Source = null;
+            PlayerThumbnailPlaceholder.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        PlayerThumbnail.Source = null;
+        ShowPlaceholder(item, "Đang tìm ảnh bìa...");
+
+        // Mở trình phát ngoài ngay, không chờ ảnh bìa.
+        OpenExternally(item.Path);
+
+        string? thumbnail = null;
+        try
+        {
+            thumbnail = await ThumbnailProvider.GetAsync(item);
+        }
+        catch (Exception ex)
+        {
+            _videoVm.Report("[WARN] Không lấy được ảnh bìa: " + ex.Message);
+        }
+
+        // Người dùng có thể đã đóng/chọn mục khác trong lúc chờ.
+        if (!ReferenceEquals(_videoVm.PlayingMedia, item))
+            return;
+
+        if (thumbnail is not null && TryLoadImage(thumbnail) is { } bitmap)
+        {
+            PlayerThumbnail.Source = bitmap;
+            PlayerThumbnailPlaceholder.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            PlayerThumbnail.Source = null;
+            ShowPlaceholder(item, item.Title);
+        }
+    }
+
+    /// <summary>Nạp ảnh từ file mà không khóa file trên đĩa.</summary>
+    private static System.Windows.Media.Imaging.BitmapImage? TryLoadImage(string path)
+    {
+        try
+        {
+            var bitmap = new System.Windows.Media.Imaging.BitmapImage();
+            bitmap.BeginInit();
+            bitmap.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+            bitmap.UriSource = new Uri(path);
+            bitmap.EndInit();
+            bitmap.Freeze();
+            return bitmap;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private void ShowPlaceholder(MediaItem item, string text)
+    {
+        PlayerThumbnailPlaceholder.Text = text;
+        PlayerThumbnailPlaceholder.Visibility = Visibility.Visible;
+    }
+
+    /// <summary>Mở file (video hoặc âm thanh) bằng ứng dụng mặc định của Windows.</summary>
+    private void OpenExternally(string path)
+    {
+        if (string.IsNullOrEmpty(path))
+            return;
+
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = path,
+                UseShellExecute = true
+            });
+        }
+        catch (Exception ex)
+        {
+            _videoVm.Report("[ERROR] Không mở được file: " + ex.Message);
+        }
+    }
+
+    /// <summary>Nút "mở bằng trình phát ngoài" trong khung ảnh bìa.</summary>
+    private void OpenExternally_Click(object sender, RoutedEventArgs e)
+        => OpenExternally(_videoVm.PlayingMedia?.Path ?? "");
+
+    /// <summary>Double-click một mục trong thư viện -> hiện ảnh bìa và mở trình phát ngoài.</summary>
+    private void VideoLibrary_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        // Chỉ phản hồi double-click trên một dòng dữ liệu (không phải header/nền trống).
+        if (e.OriginalSource is not System.Windows.DependencyObject source ||
+            System.Windows.Controls.ItemsControl.ContainerFromElement(
+                sender as System.Windows.Controls.ItemsControl, source) is not System.Windows.Controls.DataGridRow row ||
+            row.Item is not MediaItem item)
+            return;
+
+        _videoVm.PlayMediaCommand.Execute(item);
     }
 
     private void SinglePage_Checked(object sender, RoutedEventArgs e)

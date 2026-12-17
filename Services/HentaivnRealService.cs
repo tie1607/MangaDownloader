@@ -37,7 +37,9 @@ public sealed class HentaivnRealService : HttpMangaSource
         var doc = new HtmlDocument();
         doc.LoadHtml(html);
 
-        var title = FindTitle(doc) ?? "Truyện không có tên";
+        var title = MangaTitle.Clean(FindTitle(doc));
+        if (title.Length == 0)
+            title = "Truyện không có tên";
         var chapters = ExtractChapters(doc, seriesUrl);
 
         // Nếu trang truyện không có danh sách chapter, thử tải chính URL được nhập.
@@ -158,7 +160,7 @@ public sealed class HentaivnRealService : HttpMangaSource
             result.Add(new Chapter
             {
                 Number = number,
-                Title = string.IsNullOrWhiteSpace(entry.Title) ? $"Chapter {number:0.##}" : entry.Title,
+                Title = string.IsNullOrWhiteSpace(entry.Title) ? $"Chapter {number:0.##}" : MangaTitle.Clean(entry.Title),
                 Url = entry.Url
             });
         }

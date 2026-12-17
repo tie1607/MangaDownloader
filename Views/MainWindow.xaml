@@ -1799,6 +1799,8 @@
 
         <!-- =========================================================
              TAB: VIDEO
+             Bên trái: nhập URL + chọn chất lượng + tải.
+             Bên phải: media đã tải về máy (double-click để phát) + tiến độ + log.
              ========================================================= -->
 
         <TabItem Header="Video" x:Name="VideoTab">
@@ -1807,177 +1809,380 @@
 
                 <Grid.ColumnDefinitions>
 
-                    <ColumnDefinition Width="40*"/>
+                    <ColumnDefinition Width="42*"/>
 
                     <ColumnDefinition Width="12"/>
 
-                    <ColumnDefinition Width="60*"/>
+                    <ColumnDefinition Width="58*"/>
 
                 </Grid.ColumnDefinitions>
 
-                <!-- LEFT: INPUT -->
+                <!-- =================================================
+                     LEFT: INPUT + FORMATS + DOWNLOAD
+                     ================================================= -->
 
                 <Border Grid.Column="0"
                         Background="{DynamicResource CardBackground}"
                         BorderBrush="{DynamicResource BorderBrushDark}"
                         BorderThickness="1"
                         CornerRadius="14"
-                        Padding="22"
-                        VerticalAlignment="Top">
+                        Padding="22">
 
-                    <StackPanel>
+                    <Grid>
 
-                        <TextBlock
-                            Text="Tải video"
-                            Style="{StaticResource SectionTitleStyle}"/>
+                        <Grid.RowDefinitions>
 
-                        <TextBlock
-                            Text="YouTube · Facebook · X (Twitter) và hơn 1000 website khác"
-                            FontSize="12"
-                            Foreground="{DynamicResource TextSecondary}"
-                            Margin="0,4,0,18"/>
+                            <RowDefinition Height="Auto"/>
 
-                        <!-- URL -->
+                            <RowDefinition Height="*"/>
 
-                        <TextBlock
-                            Text="URL video"
-                            Style="{StaticResource LabelStyle}"
-                            Margin="0,0,0,6"/>
+                        </Grid.RowDefinitions>
 
-                        <Grid Margin="0,0,0,12">
+                        <StackPanel>
 
-                            <Grid.ColumnDefinitions>
+                            <TextBlock
+                                Text="Tải video"
+                                Style="{StaticResource SectionTitleStyle}"/>
 
-                                <ColumnDefinition Width="*"/>
+                            <TextBlock
+                                Text="YouTube · Facebook · X (Twitter) và hơn 1000 website khác"
+                                FontSize="12"
+                                Foreground="{DynamicResource TextSecondary}"
+                                Margin="0,4,0,18"/>
 
-                                <ColumnDefinition Width="130"/>
+                            <!-- URL -->
 
-                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Text="URL video"
+                                Style="{StaticResource LabelStyle}"
+                                Margin="0,0,0,6"/>
 
-                            <TextBox
-                                Height="44"
-                                Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}"
-                                Margin="0,0,12,0"/>
-
-                            <Button
-                                Grid.Column="1"
-                                Content="PHÂN TÍCH"
-                                Height="44"
-                                Command="{Binding AnalyzeCommand}"
-                                Style="{StaticResource PrimaryButtonStyle}"/>
-
-                        </Grid>
-
-                        <!-- TITLE -->
-
-                        <TextBlock
-                            Text="Tên video"
-                            Style="{StaticResource LabelStyle}"
-                            Margin="0,0,0,6"/>
-
-                        <TextBox
-                            Height="44"
-                            Text="{Binding Title}"
-                            IsReadOnly="True"
-                            Margin="0,0,0,12"/>
-
-                        <!-- FOLDER -->
-
-                        <TextBlock
-                            Text="Thư mục lưu"
-                            Style="{StaticResource LabelStyle}"
-                            Margin="0,0,0,6"/>
-
-                        <Grid Margin="0,0,0,18">
-
-                            <Grid.ColumnDefinitions>
-
-                                <ColumnDefinition Width="*"/>
-
-                                <ColumnDefinition Width="130"/>
-
-                            </Grid.ColumnDefinitions>
-
-                            <ComboBox
-                                Height="44"
-                                IsEditable="True"
-                                ItemsSource="{Binding FolderSuggestions}"
-                                Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}"
-                                Background="{DynamicResource InputBackground}"
-                                Foreground="{DynamicResource TextPrimary}"
-                                BorderBrush="{DynamicResource BorderBrushDark}"
-                                Margin="0,0,12,0"/>
-
-                            <Button
-                                Grid.Column="1"
-                                Content="CHỌN..."
-                                Height="44"
-                                Command="{Binding DefaultFolderCommand}"
-                                Style="{StaticResource SecondaryButtonStyle}"/>
-
-                        </Grid>
-
-                        <!-- TOOL STATUS -->
-
-                        <Border
-                            Background="{DynamicResource InputBackground}"
-                            BorderBrush="{DynamicResource BorderBrushDark}"
-                            BorderThickness="1"
-                            CornerRadius="9"
-                            Padding="12,10">
-
-                            <Grid>
+                            <Grid Margin="0,0,0,12">
 
                                 <Grid.ColumnDefinitions>
 
                                     <ColumnDefinition Width="*"/>
 
-                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="130"/>
 
                                 </Grid.ColumnDefinitions>
 
-                                <TextBlock
-                                    Text="{Binding ToolVersion}"
-                                    FontSize="12"
-                                    Foreground="{DynamicResource TextSecondary}"
-                                    VerticalAlignment="Center"/>
+                                <TextBox
+                                    Height="44"
+                                    Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}"
+                                    Margin="0,0,12,0"/>
 
                                 <Button
                                     Grid.Column="1"
-                                    Content="CẬP NHẬT"
-                                    Height="30"
-                                    Padding="12,4"
-                                    Command="{Binding UpdateToolCommand}"
+                                    Content="PHÂN TÍCH"
+                                    Height="44"
+                                    Command="{Binding AnalyzeCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}"/>
+
+                            </Grid>
+
+                            <!-- TITLE -->
+
+                            <TextBlock
+                                Text="Tên video"
+                                Style="{StaticResource LabelStyle}"
+                                Margin="0,0,0,6"/>
+
+                            <TextBox
+                                Height="44"
+                                Text="{Binding Title}"
+                                IsReadOnly="True"
+                                Margin="0,0,0,12"/>
+
+                            <!-- FOLDER -->
+
+                            <TextBlock
+                                Text="Thư mục lưu"
+                                Style="{StaticResource LabelStyle}"
+                                Margin="0,0,0,6"/>
+
+                            <Grid Margin="0,0,0,16">
+
+                                <Grid.ColumnDefinitions>
+
+                                    <ColumnDefinition Width="*"/>
+
+                                    <ColumnDefinition Width="130"/>
+
+                                </Grid.ColumnDefinitions>
+
+                                <ComboBox
+                                    Height="44"
+                                    IsEditable="True"
+                                    ItemsSource="{Binding FolderSuggestions}"
+                                    Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}"
+                                    Background="{DynamicResource InputBackground}"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    BorderBrush="{DynamicResource BorderBrushDark}"
+                                    Margin="0,0,12,0"/>
+
+                                <Button
+                                    Grid.Column="1"
+                                    Content="CHỌN..."
+                                    Height="44"
+                                    Command="{Binding DefaultFolderCommand}"
                                     Style="{StaticResource SecondaryButtonStyle}"/>
 
                             </Grid>
 
-                        </Border>
+                            <!-- TOOL STATUS -->
 
-                        <CheckBox
-                            Content="Tự động cập nhật yt-dlp khi khởi động"
-                            IsChecked="{Binding AutoUpdate}"
-                            Margin="0,12,0,0"/>
+                            <Border
+                                Background="{DynamicResource InputBackground}"
+                                BorderBrush="{DynamicResource BorderBrushDark}"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="12,10">
 
-                    </StackPanel>
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+
+                                        <ColumnDefinition Width="*"/>
+
+                                        <ColumnDefinition Width="Auto"/>
+
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock
+                                        Text="{Binding ToolVersion}"
+                                        FontSize="12"
+                                        Foreground="{DynamicResource TextSecondary}"
+                                        VerticalAlignment="Center"/>
+
+                                    <Button
+                                        Grid.Column="1"
+                                        Content="CẬP NHẬT"
+                                        Height="30"
+                                        Padding="12,4"
+                                        Command="{Binding UpdateToolCommand}"
+                                        Style="{StaticResource SecondaryButtonStyle}"/>
+
+                                </Grid>
+
+                            </Border>
+
+                            <CheckBox
+                                Content="Tự động cập nhật yt-dlp khi khởi động"
+                                IsChecked="{Binding AutoUpdate}"
+                                Margin="0,12,0,0"/>
+
+                        </StackPanel>
+
+                        <!-- FORMATS: tách rõ video / âm thanh -->
+
+                        <Grid Grid.Row="1"
+                              Margin="0,18,0,0">
+
+                            <Grid.RowDefinitions>
+
+                                <RowDefinition Height="*"/>
+
+                                <RowDefinition Height="12"/>
+
+                                <RowDefinition Height="*"/>
+
+                            </Grid.RowDefinitions>
+
+                            <!-- VIDEO QUALITIES -->
+
+                            <Border
+                                Background="{DynamicResource InputBackground}"
+                                BorderBrush="{DynamicResource BorderBrushDark}"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="12">
+
+                                <Grid>
+
+                                    <Grid.RowDefinitions>
+
+                                        <RowDefinition Height="Auto"/>
+
+                                        <RowDefinition Height="*"/>
+
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Margin="0,0,0,8">
+
+                                        <Grid.ColumnDefinitions>
+
+                                            <ColumnDefinition Width="*"/>
+
+                                            <ColumnDefinition Width="Auto"/>
+
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Orientation="Horizontal">
+
+                                            <TextBlock
+                                                Text="Chất lượng video"
+                                                FontSize="13"
+                                                FontWeight="SemiBold"/>
+
+                                            <TextBlock
+                                                Text="{Binding VideoFormats.Count, StringFormat={}({0})}"
+                                                FontSize="11"
+                                                Foreground="{DynamicResource TextSecondary}"
+                                                VerticalAlignment="Center"
+                                                Margin="4,0,0,0"/>
+
+                                        </StackPanel>
+
+                                        <Button
+                                            Grid.Column="1"
+                                            Content="TẢI VIDEO"
+                                            Height="30"
+                                            Padding="14,4"
+                                            Command="{Binding DownloadVideoCommand}"
+                                            Style="{StaticResource PrimaryButtonStyle}"/>
+
+                                    </Grid>
+
+                                    <ListBox
+                                        Grid.Row="1"
+                                        ItemsSource="{Binding VideoFormats}"
+                                        SelectedItem="{Binding SelectedVideoFormat}"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+                                        <ListBox.ItemTemplate>
+
+                                            <DataTemplate>
+
+                                                <TextBlock
+                                                    Text="{Binding DisplayName}"
+                                                    FontSize="12"
+                                                    TextTrimming="CharacterEllipsis"/>
+
+                                            </DataTemplate>
+
+                                        </ListBox.ItemTemplate>
+
+                                    </ListBox>
+
+                                </Grid>
+
+                            </Border>
+
+                            <!-- AUDIO QUALITIES -->
+
+                            <Border
+                                Grid.Row="2"
+                                Background="{DynamicResource InputBackground}"
+                                BorderBrush="{DynamicResource BorderBrushDark}"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="12">
+
+                                <Grid>
+
+                                    <Grid.RowDefinitions>
+
+                                        <RowDefinition Height="Auto"/>
+
+                                        <RowDefinition Height="*"/>
+
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Margin="0,0,0,8">
+
+                                        <Grid.ColumnDefinitions>
+
+                                            <ColumnDefinition Width="*"/>
+
+                                            <ColumnDefinition Width="Auto"/>
+
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Orientation="Horizontal">
+
+                                            <TextBlock
+                                                Text="Chất lượng âm thanh"
+                                                FontSize="13"
+                                                FontWeight="SemiBold"/>
+
+                                            <TextBlock
+                                                Text="{Binding AudioFormats.Count, StringFormat={}({0})}"
+                                                FontSize="11"
+                                                Foreground="{DynamicResource TextSecondary}"
+                                                VerticalAlignment="Center"
+                                                Margin="4,0,0,0"/>
+
+                                        </StackPanel>
+
+                                        <Button
+                                            Grid.Column="1"
+                                            Content="TẢI ÂM THANH"
+                                            Height="30"
+                                            Padding="14,4"
+                                            Command="{Binding DownloadAudioCommand}"
+                                            Style="{StaticResource PrimaryButtonStyle}"/>
+
+                                    </Grid>
+
+                                    <ListBox
+                                        Grid.Row="1"
+                                        ItemsSource="{Binding AudioFormats}"
+                                        SelectedItem="{Binding SelectedAudioFormat}"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+                                        <ListBox.ItemTemplate>
+
+                                            <DataTemplate>
+
+                                                <TextBlock
+                                                    Text="{Binding DisplayName}"
+                                                    FontSize="12"
+                                                    TextTrimming="CharacterEllipsis"/>
+
+                                            </DataTemplate>
+
+                                        </ListBox.ItemTemplate>
+
+                                    </ListBox>
+
+                                </Grid>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Grid>
 
                 </Border>
 
-                <!-- RIGHT: FORMATS + PROGRESS + LOG -->
+                <!-- =================================================
+                     RIGHT: LIBRARY + PLAYER + PROGRESS + LOG
+                     ================================================= -->
 
                 <Grid Grid.Column="2">
 
                     <Grid.RowDefinitions>
 
+                        <!-- LIBRARY (video/âm thanh đã tải) -->
                         <RowDefinition Height="*"/>
 
+                        <!-- PLAYER -->
+                        <RowDefinition Height="Auto"/>
+
+                        <!-- PROGRESS -->
                         <RowDefinition Height="125"/>
 
-                        <RowDefinition Height="190"/>
+                        <!-- LOG -->
+                        <RowDefinition Height="170"/>
 
                     </Grid.RowDefinitions>
 
-                    <!-- FORMATS -->
+                    <!-- LIBRARY -->
 
                     <Border Grid.Row="0"
                             Background="{DynamicResource CardBackground}"
@@ -1997,7 +2202,7 @@
 
                             </Grid.RowDefinitions>
 
-                            <Grid Margin="0,0,0,14">
+                            <Grid Margin="0,0,0,12">
 
                                 <Grid.ColumnDefinitions>
 
@@ -2010,54 +2215,71 @@
                                 <StackPanel>
 
                                     <TextBlock
-                                        Text="Chọn chất lượng"
+                                        Text="Đã tải về máy"
                                         Style="{StaticResource SectionTitleStyle}"/>
 
                                     <TextBlock
-                                        Text="Chọn format trước khi tải"
-                                        FontSize="13"
+                                        Text="Double-click để phát · video và âm thanh trong thư mục lưu"
+                                        FontSize="12"
                                         Foreground="{DynamicResource TextSecondary}"
                                         Margin="0,4,0,0"/>
 
                                 </StackPanel>
 
-                                <Border
+                                <StackPanel
                                     Grid.Column="1"
-                                    Background="{DynamicResource CardBackgroundHover}"
-                                    CornerRadius="16"
-                                    Padding="12,6"
+                                    Orientation="Horizontal"
                                     VerticalAlignment="Center">
 
-                                    <TextBlock
-                                        Text="{Binding Formats.Count, StringFormat={}{0} formats}"
-                                        FontSize="12"
-                                        Foreground="{DynamicResource TextSecondary}"/>
+                                    <Button
+                                        Content="LÀM MỚI"
+                                        Height="32"
+                                        Padding="12,4"
+                                        Command="{Binding RefreshLibraryCommand}"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Margin="0,0,8,0"/>
 
-                                </Border>
+                                    <Button
+                                        Content="MỞ THƯ MỤC"
+                                        Height="32"
+                                        Padding="12,4"
+                                        Command="{Binding OpenFolderCommand}"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Margin="0,0,8,0"/>
+
+                                    <Button
+                                        Content="XÓA"
+                                        Height="32"
+                                        Padding="12,4"
+                                        Command="{Binding DeleteMediaCommand}"
+                                        Style="{StaticResource DangerButtonStyle}"/>
+
+                                </StackPanel>
 
                             </Grid>
 
                             <DataGrid
                                 Grid.Row="1"
-                                ItemsSource="{Binding Formats}"
-                                SelectedItem="{Binding SelectedFormat}"
+                                ItemsSource="{Binding Library}"
+                                SelectedItem="{Binding SelectedMedia}"
                                 AutoGenerateColumns="False"
                                 IsReadOnly="True"
                                 CanUserAddRows="False"
                                 HeadersVisibility="Column"
-                                SelectionMode="Single">
+                                SelectionMode="Single"
+                                MouseDoubleClick="VideoLibrary_MouseDoubleClick">
 
                                 <DataGrid.Columns>
 
                                     <DataGridTextColumn
-                                        Header="CHẤT LƯỢNG"
-                                        Binding="{Binding DisplayName}"
+                                        Header="TÊN"
+                                        Binding="{Binding Title}"
                                         Width="*"/>
 
                                     <DataGridTextColumn
-                                        Header="ID"
-                                        Binding="{Binding FormatId}"
-                                        Width="120"/>
+                                        Header="CHI TIẾT"
+                                        Binding="{Binding DetailText}"
+                                        Width="230"/>
 
                                 </DataGrid.Columns>
 
@@ -2067,9 +2289,105 @@
 
                     </Border>
 
-                    <!-- PROGRESS -->
+                    <!-- PLAYER (chỉ hiện khi double-click một mục) -->
 
                     <Border Grid.Row="1"
+                            Background="{DynamicResource CardBackground}"
+                            BorderBrush="{DynamicResource BorderBrushDark}"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="12"
+                            Margin="0,0,0,12"
+                            Visibility="{Binding PlayerVisible, Converter={StaticResource BoolToVisibility}}">
+
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+
+                                <RowDefinition Height="Auto"/>
+
+                                <RowDefinition Height="220"/>
+
+                            </Grid.RowDefinitions>
+
+                            <Grid Margin="0,0,0,8">
+
+                                <Grid.ColumnDefinitions>
+
+                                    <ColumnDefinition Width="*"/>
+
+                                    <ColumnDefinition Width="Auto"/>
+
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock
+                                    Text="{Binding PlayingMedia.FileName}"
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    TextTrimming="CharacterEllipsis"
+                                    VerticalAlignment="Center"/>
+
+                                <Button
+                                    Grid.Column="1"
+                                    Content="ĐÓNG"
+                                    Height="26"
+                                    Padding="10,2"
+                                    Command="{Binding ClosePlayerCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"/>
+
+                            </Grid>
+
+                            <Border
+                                Grid.Row="1"
+                                Background="Black"
+                                CornerRadius="8"
+                                ClipToBounds="True">
+
+                                <Grid>
+
+                                    <!-- Ảnh bìa video/âm thanh -->
+                                    <Image
+                                        x:Name="PlayerThumbnail"
+                                        Stretch="Uniform"
+                                        Margin="10"/>
+
+                                    <!-- Không có ảnh bìa: hiện tên file -->
+                                    <TextBlock
+                                        x:Name="PlayerThumbnailPlaceholder"
+                                        Foreground="#9AA3B4"
+                                        FontSize="13"
+                                        TextAlignment="Center"
+                                        TextWrapping="Wrap"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Margin="20"
+                                        Visibility="Collapsed"/>
+
+                                    <!-- Mở lại bằng trình phát ngoài -->
+                                    <Button
+                                        Content="MỞ BẰNG TRÌNH PHÁT NGOÀI"
+                                        Height="30"
+                                        Padding="14,4"
+                                        VerticalAlignment="Bottom"
+                                        HorizontalAlignment="Center"
+                                        Margin="0,0,0,10"
+                                        Click="OpenExternally_Click"
+                                        Cursor="Hand"
+                                        Background="#CC000000"
+                                        Foreground="White"
+                                        BorderThickness="0"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Border>
+
+                    <!-- PROGRESS -->
+
+                    <Border Grid.Row="2"
                             Background="{DynamicResource CardBackground}"
                             BorderBrush="{DynamicResource BorderBrushDark}"
                             BorderThickness="1"
@@ -2116,8 +2434,6 @@
 
                                     <ColumnDefinition Width="*"/>
 
-                                    <ColumnDefinition Width="170"/>
-
                                     <ColumnDefinition Width="88"/>
 
                                 </Grid.ColumnDefinitions>
@@ -2133,14 +2449,6 @@
 
                                 <Button
                                     Grid.Column="1"
-                                    Content="TẢI VIDEO"
-                                    Height="40"
-                                    Command="{Binding DownloadCommand}"
-                                    Style="{StaticResource PrimaryButtonStyle}"
-                                    Margin="0,0,10,0"/>
-
-                                <Button
-                                    Grid.Column="2"
                                     Content="HỦY"
                                     Height="40"
                                     Command="{Binding CancelCommand}"
@@ -2154,7 +2462,7 @@
 
                     <!-- LOG -->
 
-                    <Border Grid.Row="2"
+                    <Border Grid.Row="3"
                             Background="{DynamicResource CardBackground}"
                             BorderBrush="{DynamicResource BorderBrushDark}"
                             BorderThickness="1"
@@ -2539,7 +2847,7 @@
 
                         <Border
                             Grid.Row="1"
-                            Background="#0B0D12"
+                            Background="{DynamicResource WindowBackgroundBrush}"
                             CornerRadius="9"
                             ClipToBounds="True"
                             Visibility="{Binding IsSinglePageMode, Converter={StaticResource BoolToVisibility}}">
@@ -2572,7 +2880,7 @@
 
                         <Border
                             Grid.Row="1"
-                            Background="#0B0D12"
+                            Background="{DynamicResource WindowBackgroundBrush}"
                             CornerRadius="9"
                             ClipToBounds="True"
                             Visibility="{Binding IsScrollMode, Converter={StaticResource BoolToVisibility}}">

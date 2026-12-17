@@ -43,7 +43,9 @@ public sealed class TruyenQQService : IMangaSource
         var doc = new HtmlDocument();
         doc.LoadHtml(html);
 
-        var title = FindTitle(doc) ?? "Truyện không có tên";
+        var title = MangaTitle.Clean(FindTitle(doc));
+        if (title.Length == 0)
+            title = "Truyện không có tên";
         var chapters = ExtractChapters(doc, seriesUrl);
 
         // Nếu trang series không chứa chapter list, thử chính trang chapter.
@@ -191,8 +193,8 @@ public sealed class TruyenQQService : IMangaSource
             if (!Regex.IsMatch(href, @"-chap-[^/?#]+", RegexOptions.IgnoreCase))
                 continue;
 
-            var title = WebUtility.HtmlDecode(
-            HtmlEntity.DeEntitize(a.InnerText).Trim());
+            var title = MangaTitle.Clean(
+                WebUtility.HtmlDecode(HtmlEntity.DeEntitize(a.InnerText)));
 
             if (string.IsNullOrWhiteSpace(title))
                 title = ExtractChapterTitle(href);

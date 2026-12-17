@@ -60,16 +60,22 @@ public static class SettingsService
         return new AppSettings();
     }
 
+    /// <summary>Khóa ghi file: tab Manga và tab Video có thể lưu cùng lúc.</summary>
+    private static readonly object SaveLock = new();
+
     public static void Save(AppSettings settings)
     {
-        try
+        lock (SaveLock)
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(settings, JsonOptions));
-        }
-        catch
-        {
-            // Không ghi được thì bỏ qua, app vẫn chạy.
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
+                File.WriteAllText(FilePath, JsonSerializer.Serialize(settings, JsonOptions));
+            }
+            catch
+            {
+                // Không ghi được thì bỏ qua, app vẫn chạy.
+            }
         }
     }
 }

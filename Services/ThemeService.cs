@@ -45,8 +45,9 @@ public static class ThemeService
 
     private static readonly Dictionary<string, (Color Light, Color Dark)> Glass = new()
     {
-        ["SidebarGlassTop"] = (Hex("#D9FFFFFF"), Hex("#CC20252E")),
-        ["SidebarGlassBottom"] = (Hex("#B3F5F7FA"), Hex("#99181C24")),
+        // Độ trong suốt đủ mờ ở cả nền sáng lẫn nền tối.
+        ["SidebarGlassTop"] = (Hex("#A6FFFFFF"), Hex("#A620252E")),
+        ["SidebarGlassBottom"] = (Hex("#80ECF0F5"), Hex("#73181C24")),
     };
 
     public static bool IsDark { get; private set; }
